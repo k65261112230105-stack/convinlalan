@@ -1,0 +1,2921 @@
+<!DOCTYPE html>
+<html lang="en" data-lang-mode="dual">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>Đông Hồ Woodblock Prints — Bilingual Collector Catalogue</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Dó paper & pale washi-stone */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+      --paper-grain-dot: rgba(28, 27, 24, 0.032);
+      --paper-fiber: rgba(138, 111, 72, 0.045);
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5a554c;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #cfc7b8;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Authentic Đông Hồ Natural Mineral & Botanical Pigments */
+      --pigment-diep: #faf6eb;
+      --pigment-diep-stroke: #d6ceb8;
+      --pigment-vermilion: #b23b2a;
+      --pigment-vermilion-soft: #d45b47;
+      --pigment-gardenia: #c7921e;
+      --pigment-gardenia-text: #855e0d;
+      --pigment-indigo: #254b6e;
+      --pigment-indigo-soft: #3d6b8e;
+      --pigment-verdigris: #3f6a52;
+      --pigment-charcoal: #1c1b18;
+      --pigment-ochre: #8a6f48;
+      --pigment-seal-bg: rgba(158, 59, 43, 0.07);
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Semantic */
+      --positive: #3d6343;
+      --warning: #855e0d;
+      --focus: #9e3b2b;
+
+      /* Typography */
+      --font-headline: 'Noto Serif', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.65vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape: hand-trimmed Dó paper corners */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.12em;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Tactile Dó paper fiber texture */
+    body {
+      background-image:
+        radial-gradient(var(--paper-grain-dot) 1px, transparent 0),
+        linear-gradient(125deg, transparent 48%, var(--paper-fiber) 49%, var(--paper-fiber) 50%, transparent 51%);
+      background-size: 18px 18px, 64px 64px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* ============================================================
+       BILINGUAL VIEW TOGGLE ENGINE (EN | VI | DUAL)
+       ============================================================ */
+    [data-lang-mode="en"] .lang-vi { display: none !important; }
+    [data-lang-mode="vi"] .lang-en { display: none !important; }
+
+    [data-lang-mode="dual"] .bi {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+    }
+    [data-lang-mode="dual"] .bi > .lang-vi {
+      border-left: var(--rule-linen);
+      padding-left: var(--space-md);
+    }
+
+    [data-lang-mode="en"] .bi,
+    [data-lang-mode="vi"] .bi {
+      display: block;
+    }
+
+    [data-lang-mode="dual"] .bi-inline .lang-en::after {
+      content: " / ";
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+    .btn-primary[data-keep-contrast] .bi-inline .lang-en::after,
+    .btn-primary .bi-inline .lang-en::after {
+      color: var(--outline-variant);
+    }
+
+    /* ============================================================
+       WOODBLOCK BORDER FRAME & MASTHEAD
+       ============================================================ */
+    .masthead {
+      position: relative;
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+    }
+    .masthead-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .corner-ornament {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      pointer-events: none;
+    }
+    .corner-tl { top: 6px; left: 6px; }
+    .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
+    .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
+    .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    h1.display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-style: normal;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+    }
+
+    /* Vertical cinnabar catalog stamp (dấu triện / hanko) */
+    .seal-cluster {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .seal-stamp {
+      border: 1.5px solid var(--tertiary);
+      background-color: var(--pigment-seal-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      padding: 0.5rem 0.375rem;
+      writing-mode: vertical-rl;
+      text-transform: uppercase;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+    .lotus-divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .lotus-divider-line {
+      flex: 1;
+      height: 1px;
+      background-color: var(--outline-variant);
+    }
+
+    /* ============================================================
+       CONTROL BAR: 3-WAY LANGUAGE TOGGLE + NAV + SHORTLIST
+       ============================================================ */
+    .command-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .lang-toggle-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lang-toggle-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .segmented-control {
+      display: inline-flex;
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      overflow: hidden;
+    }
+    .lang-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border: none;
+      border-right: var(--rule-linen);
+      background-color: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-in-out), color var(--dur-short) var(--ease-in-out);
+    }
+    .lang-btn:last-child { border-right: none; }
+    .lang-btn:hover { background-color: var(--surface-container); }
+    .lang-btn[aria-checked="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-anchors {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .nav-chip {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 0 var(--space-md);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-chip:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .nav-chip-accent {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--pigment-seal-bg);
+      font-weight: 600;
+    }
+    .nav-chip-accent:hover {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    /* ============================================================
+       WASHI KPI CARDS
+       ============================================================ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* ============================================================
+       SECTION HEADINGS & PROSE
+       ============================================================ */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 85ch;
+      margin: 0;
+    }
+
+    /* ============================================================
+       ACTIVE SPECIMEN WORKBENCH (WOODBLOCK LAYER INSPECTOR)
+       ============================================================ */
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-left: 4px solid var(--tertiary);
+      border-radius: var(--rounded);
+    }
+    .workbench-canvas-wrap {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .print-frame-outer {
+      position: relative;
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+    }
+    .print-paper-mat {
+      background-color: var(--pigment-diep);
+      border: 1px solid var(--pigment-diep-stroke);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      position: relative;
+    }
+    .print-paper-mat svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .layer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .layer-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .layer-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .workbench-meta {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .spec-table th, .spec-table td {
+      text-align: left;
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    .spec-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      width: 34%;
+      font-weight: 500;
+    }
+
+    /* Woodblock layer visibility states inside inspector SVG */
+    .wb-dim {
+      opacity: 0.1 !important;
+      transition: opacity var(--dur-short) var(--ease-in-out);
+    }
+
+    /* ============================================================
+       FILTERS & PRINT CATALOGUE GRID
+       ============================================================ */
+    .filter-toolbar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select, .field-textarea {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-sumi);
+      background-color: var(--background);
+      border-radius: var(--rounded);
+      width: 100%;
+    }
+    .field-select {
+      padding-right: 2rem;
+    }
+    .field-textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .active-filter-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .print-card {
+      container-type: inline-size;
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .print-card:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .print-card.is-selected {
+      border-left: 4px solid var(--tertiary);
+      background-color: var(--surface-container);
+    }
+
+    .card-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: var(--rounded);
+    }
+    .tag-seal {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--pigment-seal-bg);
+    }
+
+    .card-art-frame {
+      background-color: var(--pigment-diep);
+      border: 1px solid var(--pigment-diep-stroke);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+    }
+    .card-art-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-style: normal;
+      font-size: 1.15rem;
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .card-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .price-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .swatch-strip {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.74rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+    }
+    .btn-primary:hover {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-secondary {
+      background-color: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-in-list {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* ============================================================
+       PIGMENT MATRIX
+       ============================================================ */
+    .pigment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .pigment-card {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .pigment-swatch-bar {
+      height: 36px;
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ============================================================
+       DÓ PAPER, SIZING & CONSERVATION TABLES
+       ============================================================ */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .data-table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    table.kiln-table tbody td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Climate Advisor Controls */
+    .climate-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* ============================================================
+       WORKSHOPS & ACQUISITION SHORTLIST DOSSIER
+       ============================================================ */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .workshop-card {
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-cinnabar-left);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+
+    .dossier-panel {
+      padding: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--rule-sumi);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .shortlist-items {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .shortlist-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+    .inline-status {
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      font-size: 0.88rem;
+      border-radius: var(--rounded);
+    }
+
+    .empty-state {
+      padding: var(--space-lg);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      text-align: left;
+      border-radius: var(--rounded);
+    }
+
+    .footer-colophon {
+      padding: var(--space-lg) 0 var(--space-xl);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: 0.85rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 860px) {
+      .workbench,
+      .split-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .masthead-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .seal-cluster {
+        flex-direction: row;
+        justify-content: flex-start;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+      }
+      [data-lang-mode="dual"] .bi {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      [data-lang-mode="dual"] .bi > .lang-vi {
+        border-left: none;
+        border-top: var(--rule-linen);
+        padding-left: 0;
+        padding-top: var(--space-sm);
+      }
+      .card-actions {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- ============================================================
+         MASTHEAD
+         ============================================================ -->
+    <header class="masthead">
+      <!-- Hand-carved woodblock corner ornaments -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 30 V6 Q2 2 6 2 H30" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+        <path d="M7 22 V9 Q7 7 9 7 H22" fill="none" stroke="var(--tertiary)" stroke-width="1"/>
+        <circle cx="7" cy="7" r="2" fill="var(--tertiary)"/>
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 30 V6 Q2 2 6 2 H30" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+        <path d="M7 22 V9 Q7 7 9 7 H22" fill="none" stroke="var(--tertiary)" stroke-width="1"/>
+        <circle cx="7" cy="7" r="2" fill="var(--tertiary)"/>
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 30 V6 Q2 2 6 2 H30" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+        <path d="M7 22 V9 Q7 7 9 7 H22" fill="none" stroke="var(--tertiary)" stroke-width="1"/>
+        <circle cx="7" cy="7" r="2" fill="var(--tertiary)"/>
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 30 V6 Q2 2 6 2 H30" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+        <path d="M7 22 V9 Q7 7 9 7 H22" fill="none" stroke="var(--tertiary)" stroke-width="1"/>
+        <circle cx="7" cy="7" r="2" fill="var(--tertiary)"/>
+      </svg>
+
+      <div class="masthead-inner">
+        <div>
+          <p class="kicker">
+            <span class="bi-inline">
+              <span class="lang-en">Bắc Ninh Woodblock Guild · Collector Catalogue 2026</span>
+              <span class="lang-vi">Mục Lục Tranh Khắc Gỗ Dân Gian · Làng Đông Hồ 2026</span>
+            </span>
+          </p>
+          <h1 class="display">
+            <span class="bi">
+              <span class="lang-en">Đông Hồ Woodblock Prints</span>
+              <span class="lang-vi">Tranh Dân Gian Đông Hồ</span>
+            </span>
+          </h1>
+          <div class="subhead-moss bi">
+            <span class="lang-en">Hand-pulled folk woodcuts on scallop-shell điệp &amp; mulberry dó paper using natural mineral and botanical pigments from Song Hồ, Bắc Ninh.</span>
+            <span class="lang-vi">Ấn phẩm khắc gỗ thủ công trên giấy dó quét điệp tự nhiên, sử dụng sắc tố khoáng vật và thảo mộc truyền thống từ làng nghề Song Hồ, Bắc Ninh.</span>
+          </div>
+        </div>
+
+        <div class="seal-cluster">
+          <div class="seal-stamp" aria-label="Bắc Ninh Archival Seal">ĐÔNG HỒ · BẮC NINH</div>
+          <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+            <rect x="3" y="3" width="36" height="36" rx="2" fill="var(--pigment-seal-bg)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <path d="M11 14 H31 M21 11 V31 M14 21 H28 M13 29 Q21 24 29 29" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Lotus & Cloud woodblock motif divider -->
+      <div class="lotus-divider" aria-hidden="true">
+        <div class="lotus-divider-line"></div>
+        <svg width="88" height="22" viewBox="0 0 88 22">
+          <path d="M4 12 Q14 4 24 12 Q18 16 14 14 Q10 16 4 12 Z" fill="none" stroke="var(--secondary)" stroke-width="1.2"/>
+          <path d="M44 3 Q48 11 44 19 Q40 11 44 3 Z" fill="var(--tertiary)"/>
+          <path d="M44 19 Q34 15 33 7 Q40 10 44 19 Z" fill="none" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <path d="M44 19 Q54 15 55 7 Q48 10 44 19 Z" fill="none" stroke="var(--tertiary)" stroke-width="1.2"/>
+          <path d="M64 12 Q74 4 84 12 Q78 16 74 14 Q70 16 64 12 Z" fill="none" stroke="var(--secondary)" stroke-width="1.2"/>
+        </svg>
+        <div class="lotus-divider-line"></div>
+      </div>
+    </header>
+
+    <!-- ============================================================
+         LANGUAGE VIEW TOGGLE & NAVIGATION BAR
+         ============================================================ -->
+    <nav class="command-bar" aria-label="Catalogue Language and Section Controls">
+      <div class="lang-toggle-group">
+        <span class="lang-toggle-label">
+          <span class="bi-inline">
+            <span class="lang-en">Script View</span>
+            <span class="lang-vi">Ngôn Ngữ</span>
+          </span>
+        </span>
+        <div class="segmented-control" role="radiogroup" aria-label="Language Display Mode">
+          <button type="button" class="lang-btn" id="btn-lang-en" role="radio" aria-checked="false" onclick="setLanguageMode('en')">English Only</button>
+          <button type="button" class="lang-btn" id="btn-lang-vi" role="radio" aria-checked="false" onclick="setLanguageMode('vi')">Tiếng Việt</button>
+          <button type="button" class="lang-btn" id="btn-lang-dual" role="radio" aria-checked="true" onclick="setLanguageMode('dual')">Dual / Song Ngữ</button>
+        </div>
+      </div>
+
+      <div class="nav-anchors">
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-catalogue')">
+          <span class="bi-inline"><span class="lang-en">Prints</span><span class="lang-vi">Bộ Tranh</span></span>
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-pigments')">
+          <span class="bi-inline"><span class="lang-en">Pigments</span><span class="lang-vi">Bảng Màu</span></span>
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-paper')">
+          <span class="bi-inline"><span class="lang-en">Dó Paper</span><span class="lang-vi">Giấy Dó</span></span>
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-conservation')">
+          <span class="bi-inline"><span class="lang-en">Conservation</span><span class="lang-vi">Bảo Quản</span></span>
+        </button>
+        <button type="button" class="nav-chip" onclick="jumpToSection('sec-workshops')">
+          <span class="bi-inline"><span class="lang-en">Workshops</span><span class="lang-vi">Nghệ Nhân</span></span>
+        </button>
+        <button type="button" class="nav-chip nav-chip-accent" id="shortlist-nav-btn" onclick="jumpToSection('sec-dossier')">
+          <span class="bi-inline"><span class="lang-en">Dossier</span><span class="lang-vi">Hồ Sơ</span></span>&nbsp;(<span id="shortlist-count-badge">0</span>)
+        </button>
+      </div>
+    </nav>
+
+    <!-- ============================================================
+         PROVENANCE KPI STRIP
+         ============================================================ -->
+    <section class="kpi-grid" aria-label="Collection Specifications">
+      <div class="washi-card">
+        <div class="label">
+          <span class="bi-inline"><span class="lang-en">Curated Editions</span><span class="lang-vi">Ấn Bản Chọn Lọc</span></span>
+        </div>
+        <div class="value">8</div>
+        <div class="note bi">
+          <span class="lang-en">4 classical folk genres</span>
+          <span class="lang-vi">4 dòng tranh dân gian tiêu biểu</span>
+        </div>
+      </div>
+      <div class="washi-card">
+        <div class="label">
+          <span class="bi-inline"><span class="lang-en">Natural Pigments</span><span class="lang-vi">Sắc Tố Tự Nhiên</span></span>
+        </div>
+        <div class="value">5</div>
+        <div class="note bi">
+          <span class="lang-en">Zero synthetic dyes or acrylics</span>
+          <span class="lang-vi">100% khoáng chất &amp; thảo mộc</span>
+        </div>
+      </div>
+      <div class="washi-card">
+        <div class="label">
+          <span class="bi-inline"><span class="lang-en">Artisan Paper Base</span><span class="lang-vi">Nền Giấy Thủ Công</span></span>
+        </div>
+        <div class="value">Giấy Dó</div>
+        <div class="note bi">
+          <span class="lang-en">Brushed with crushed điệp shell</span>
+          <span class="lang-vi">Quét vỏ điệp óng ánh</span>
+        </div>
+      </div>
+      <div class="washi-card">
+        <div class="label">
+          <span class="bi-inline"><span class="lang-en">Carved Blocks / Print</span><span class="lang-vi">Số Ván Khắc / Tranh</span></span>
+        </div>
+        <div class="value">4–5</div>
+        <div class="note bi">
+          <span class="lang-en">Persimmon &amp; fat-wood plates</span>
+          <span class="lang-vi">Gỗ thị nét &amp; gỗ mỡ màu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 1: ACTIVE SPECIMEN WORKBENCH & PRINT CATALOGUE
+         ============================================================ -->
+    <section id="sec-catalogue" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="bi">
+            <span class="lang-en">1. Woodblock Print Catalogue &amp; Block Inspector</span>
+            <span class="lang-vi">1. Bộ Sưu Tập Tranh &amp; Kiểm Định Ván Khắc</span>
+          </span>
+        </h2>
+        <div class="section-lede bi">
+          <span class="lang-en">Select any print below to load its woodblock plate layers in the specimen workbench, inspect natural pigment composition, or add it to your collector inquiry dossier.</span>
+          <span class="lang-vi">Chọn từng bức tranh bên dưới để tách lớp ván khắc mộc bản trong khung kiểm định, xem thành phần màu tự nhiên hoặc lưu vào hồ sơ đặt mua.</span>
+        </div>
+      </div>
+
+      <!-- Active Specimen Workbench -->
+      <article id="specimen-workbench" class="workbench" aria-live="polite">
+        <div class="workbench-canvas-wrap">
+          <div class="print-frame-outer">
+            <div class="print-paper-mat" id="workbench-svg-mount"></div>
+          </div>
+          <div>
+            <div class="field-label" style="margin-bottom: var(--space-xs);">
+              <span class="bi-inline">
+                <span class="lang-en">Woodblock Plate Separation (Click to Isolate Block)</span>
+                <span class="lang-vi">Tách Lớp Ván Khắc (Nhấn Để Xem Từng Bản In)</span>
+              </span>
+            </div>
+            <div class="layer-controls" id="layer-controls">
+              <button type="button" class="layer-btn" data-layer="all" aria-pressed="true" onclick="setActiveBlockLayer('all')">
+                <span class="bi-inline"><span class="lang-en">All Plates</span><span class="lang-vi">Tất Cả Ván</span></span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="key" aria-pressed="false" onclick="setActiveBlockLayer('key')">
+                <span class="swatch-dot" style="background-color: var(--pigment-charcoal);"></span>
+                <span class="bi-inline"><span class="lang-en">Key Line (Gỗ Thị)</span><span class="lang-vi">Ván Nét Đen</span></span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="red" aria-pressed="false" onclick="setActiveBlockLayer('red')">
+                <span class="swatch-dot" style="background-color: var(--pigment-vermilion);"></span>
+                <span class="bi-inline"><span class="lang-en">Vermilion (Sỏi Son)</span><span class="lang-vi">Ván Đỏ Son</span></span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="yellow" aria-pressed="false" onclick="setActiveBlockLayer('yellow')">
+                <span class="swatch-dot" style="background-color: var(--pigment-gardenia);"></span>
+                <span class="bi-inline"><span class="lang-en">Gardenia (Hoa Hòe)</span><span class="lang-vi">Ván Vàng Hòe</span></span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="indigo" aria-pressed="false" onclick="setActiveBlockLayer('indigo')">
+                <span class="swatch-dot" style="background-color: var(--pigment-indigo);"></span>
+                <span class="bi-inline"><span class="lang-en">Indigo (Lá Chàm)</span><span class="lang-vi">Ván Chàm Lục</span></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench-meta" id="workbench-meta"></div>
+      </article>
+
+      <!-- Filter & Search Controls -->
+      <div class="filter-toolbar" role="search" aria-label="Filter Prints">
+        <div class="field-group">
+          <label class="field-label" for="search-input">
+            <span class="bi-inline"><span class="lang-en">Search Title or Motif</span><span class="lang-vi">Tìm Tên Tranh / Ý Nghĩa</span></span>
+          </label>
+          <input type="text" id="search-input" class="field-input" oninput="applyFilters()">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="genre-select">
+            <span class="bi-inline"><span class="lang-en">Folk Genre</span><span class="lang-vi">Dòng Tranh</span></span>
+          </label>
+          <select id="genre-select" class="field-select" onchange="applyFilters()"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pigment-select">
+            <span class="bi-inline"><span class="lang-en">Natural Pigment</span><span class="lang-vi">Màu Tự Nhiên</span></span>
+          </label>
+          <select id="pigment-select" class="field-select" onchange="applyFilters()"></select>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="sort-select">
+            <span class="bi-inline"><span class="lang-en">Sort Catalogue</span><span class="lang-vi">Sắp Xếp</span></span>
+          </label>
+          <select id="sort-select" class="field-select" onchange="applyFilters()"></select>
+        </div>
+      </div>
+
+      <div id="active-filter-banner" class="active-filter-banner" style="display: none;">
+        <div id="active-filter-text"></div>
+        <button type="button" class="btn btn-secondary" onclick="resetCatalogueFilters()">
+          <span class="bi-inline"><span class="lang-en">Show All Prints</span><span class="lang-vi">Hiện Tất Cả</span></span>
+        </button>
+      </div>
+
+      <!-- Catalogue Card Grid -->
+      <div id="catalogue-grid" class="card-grid"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: NATURAL MINERAL & BOTANICAL PIGMENTS
+         ============================================================ -->
+    <section id="sec-pigments" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="bi">
+            <span class="lang-en">2. Natural Mineral &amp; Botanical Pigments</span>
+            <span class="lang-vi">2. Bảng Sắc Tố Khoáng Vật &amp; Thảo Mộc Tự Nhiên</span>
+          </span>
+        </h2>
+        <div class="section-lede bi">
+          <span class="lang-en">Unlike modern prints, genuine Đông Hồ colors never fade into harsh glare. Each hue is harvested from northern Vietnamese soil, shells, and flora, then bound with fermented sticky-rice paste (hồ nếp). Click any pigment to filter matching prints.</span>
+          <span class="lang-vi">Khác với mực công nghiệp, màu tranh Đông Hồ thấm sâu vào thớ giấy dó, giữ vẻ trầm ấm bền bỉ qua nhiều thế kỷ. Sắc tố được giã lọc thủ công từ sỏi, lá, hoa, than và vỏ điệp, trộn cùng hồ nếp. Nhấn vào từng màu để lọc tranh tương ứng.</span>
+        </div>
+      </div>
+
+      <div id="pigment-grid" class="pigment-grid"></div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: HANDMADE GIẤY DÓ CRAFTSMANSHIP & SIZING
+         ============================================================ -->
+    <section id="sec-paper" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="bi">
+            <span class="lang-en">3. Handmade Giấy Dó Craftsmanship &amp; Sizing</span>
+            <span class="lang-vi">3. Nghệ Thuật Giấy Dó Quét Điệp &amp; Khổ Tranh Chuẩn</span>
+          </span>
+        </h2>
+        <div class="section-lede bi">
+          <span class="lang-en">The resilience of a 200-year-old Đông Hồ print begins with inner bark from the dó tree (Rhamnoneuron balansae), hand-beaten and brushed with sparkling coastal scallop shell powder.</span>
+          <span class="lang-vi">Độ bền hàng trăm năm của tranh Đông Hồ khởi nguồn từ vỏ cây dó tự nhiên, qua hàng chục công đoạn ngâm vôi, giã tay, xeo khuôn và quét lớp điệp lấp lánh bằng chổi lá thông.</span>
+        </div>
+      </div>
+
+      <div class="split-panel">
+        <div class="washi-card" style="display: grid; gap: var(--space-md);">
+          <div class="label">
+            <span class="bi-inline"><span class="lang-en">Four-Stage Dó &amp; Điệp Preparation</span><span class="lang-vi">Bốn Công Đoạn Làm Giấy Điệp</span></span>
+          </div>
+
+          <div style="border-bottom: var(--rule-linen); padding-bottom: var(--space-sm);">
+            <strong class="bi-inline"><span class="lang-en">Stage I — Bark Retting &amp; Pounding</span><span class="lang-vi">Bước I — Ngâm Vôi &amp; Giã Vỏ Dó</span></strong>
+            <div class="bi" style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9rem;">
+              <span class="lang-en">Inner dó bark is soaked in lime water, steamed for 48 hours, washed in river water, and pounded in stone mortars until long cellulose fibers separate without breaking.</span>
+              <span class="lang-vi">Vỏ cây dó được ngâm nước vôi trong, nấu chín 48 giờ, đãi sạch rồi giã cối đá thủ công để giữ nguyên độ dai của sợi xen-lu-lô dài.</span>
+            </div>
+          </div>
+
+          <div style="border-bottom: var(--rule-linen); padding-bottom: var(--space-sm);">
+            <strong class="bi-inline"><span class="lang-en">Stage II — Bamboo Screen Couching</span><span class="lang-vi">Bước II — Xeo Giấy Trên Liềm Tre</span></strong>
+            <div class="bi" style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9rem;">
+              <span class="lang-en">Pulped fibers suspended with wild mò mucilage are scooped onto fine bamboo liềm screens, pressed overnight, and sun-dried on lime walls for porous ink absorption.</span>
+              <span class="lang-vi">Bột dó hòa cùng chất nhầy cây mò được thợ xeo từng tờ mỏng, ép nước qua đêm và phơi áp tường giữ bề mặt xốp mịn bắt màu tự nhiên.</span>
+            </div>
+          </div>
+
+          <div style="border-bottom: var(--rule-linen); padding-bottom: var(--space-sm);">
+            <strong class="bi-inline"><span class="lang-en">Stage III — Pine-Needle Điệp Brushing</span><span class="lang-vi">Bước III — Quét Điệp Chổi Lá Thông</span></strong>
+            <div class="bi" style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9rem;">
+              <span class="lang-en">Crushed scallop shell (vỏ điệp) mixed with glutinous rice paste is swept evenly across the sheet using a dried pine-needle brush, leaving subtle pearl-like ridges.</span>
+              <span class="lang-vi">Bột vỏ điệp biển trộn hồ nếp được quét đều tay bằng chổi lá thông khô, tạo nền ánh xà cừ tự nhiên cùng vân chổi đặc trưng không thể làm giả.</span>
+            </div>
+          </div>
+
+          <div>
+            <strong class="bi-inline"><span class="lang-en">Stage IV — Multi-Block Hand Stamping</span><span class="lang-vi">Bước IV — In Khắc Gỗ Nhiều Bản</span></strong>
+            <div class="bi" style="margin-top: var(--space-xs); color: var(--on-surface-variant); font-size: 0.9rem;">
+              <span class="lang-en">Color blocks carved from soft gỗ mỡ are stamped onto damp pigment pads (bìa màu) one hue per day, finishing with the crisp gỗ thị black key-line block.</span>
+              <span class="lang-vi">Các ván màu gỗ mỡ được đóng lần lượt qua bìa phết màu, phơi khô từng lớp và kết thúc bằng ván nét đen khắc trên gỗ thị già sắc sảo.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+            <div class="label" style="font-family: var(--font-label); font-size: var(--label-size); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--secondary);">
+              <span class="bi-inline"><span class="lang-en">Traditional Print Formats &amp; Timber Specs</span><span class="lang-vi">Quy Cách Khổ Giấy &amp; Gỗ Khắc</span></span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="unit-toggle-btn" onclick="toggleUnitMode()">
+              <span class="bi-inline"><span class="lang-en">Switch to Inches</span><span class="lang-vi">Đổi Sang Inch</span></span>
+            </button>
+          </div>
+
+          <table class="kiln-table" id="sizing-table">
+            <thead>
+              <tr>
+                <th><span class="bi-inline"><span class="lang-en">Format</span><span class="lang-vi">Khổ Tranh</span></span></th>
+                <th><span class="bi-inline"><span class="lang-en">Sheet Size</span><span class="lang-vi">Kích Thước</span></span></th>
+                <th><span class="bi-inline"><span class="lang-en">Recommended Mat</span><span class="lang-vi">Khung Khuyên Dùng</span></span></th>
+              </tr>
+            </thead>
+            <tbody id="sizing-tbody"></tbody>
+          </table>
+
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-linen);">
+            <div class="bi" style="font-size: 0.88rem; color: var(--on-surface-variant);">
+              <span class="lang-en"><strong>Woodblock Carving:</strong> Master carvers pair <em>gỗ thị</em> (persimmon wood — dense, fine-grained, zero splintering) for razor-thin black line blocks with <em>gỗ mỡ</em> (soft, porous Manglietia wood) so broad color blocks hold and release mineral paste evenly.</span>
+              <span class="lang-vi"><strong>Kỹ Thuật Gỗ Khắc:</strong> Nghệ nhân chọn <em>gỗ thị</em> thớ mịn dẻo dai để khắc ván nét chi tiết và <em>gỗ mỡ</em> xốp nhẹ để giữ đều lượng màu hồ nếp khi đóng bản màu.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: ARCHIVAL CONSERVATION FOR OVERSEAS COLLECTORS
+         ============================================================ -->
+    <section id="sec-conservation" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="bi">
+            <span class="lang-en">4. Archival Conservation for Overseas Collectors</span>
+            <span class="lang-vi">4. Hướng Dẫn Bảo Quản Cho Nhà Sưu Tập Quốc Tế</span>
+          </span>
+        </h2>
+        <div class="section-lede bi">
+          <span class="lang-en">Because Đông Hồ prints use living organic starches, crushed shell, and botanical pigments on porous mulberry paper, indoor climate stability is vital when shipping from Vietnam to North America, Europe, Australia, or East Asia.</span>
+          <span class="lang-vi">Do tranh dùng hồ nếp, vỏ điệp và sắc tố hữu cơ trên giấy dó xốp thoáng, việc ổn định độ ẩm và ánh sáng đặc biệt quan trọng khi đưa tranh ra khí hậu ôn đới hoặc hanh khô tại châu Âu, Bắc Mỹ, Úc.</span>
+        </div>
+      </div>
+
+      <div class="washi-card" style="display: grid; gap: var(--space-md);">
+        <div class="field-label">
+          <span class="bi-inline"><span class="lang-en">Select Your Destination Climate Zone</span><span class="lang-vi">Chọn Vùng Khí Hậu Nơi Trưng Bày</span></span>
+        </div>
+        <div class="climate-buttons" role="radiogroup" aria-label="Collector Climate Zone">
+          <button type="button" class="btn btn-primary" data-climate="temperate" onclick="setClimateZone('temperate')">
+            <span class="bi-inline"><span class="lang-en">Temperate / Heated Winter (US, EU, JP)</span><span class="lang-vi">Ôn Đới / Mùa Đông Lò Sưởi (Mỹ, EU, Nhật)</span></span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-climate="coastal" onclick="setClimateZone('coastal')">
+            <span class="bi-inline"><span class="lang-en">Humid Coastal (UK, Pacific NW, SG)</span><span class="lang-vi">Ven Biển Ẩm Cao (Anh, Đông Nam Á)</span></span>
+          </button>
+          <button type="button" class="btn btn-secondary" data-climate="arid" onclick="setClimateZone('arid')">
+            <span class="bi-inline"><span class="lang-en">Dry Continental / Desert (AU, SW US)</span><span class="lang-vi">Lục Địa Khô Hanh (Úc, Tây Nam Mỹ)</span></span>
+          </button>
+        </div>
+
+        <div id="climate-guidance-box" class="inline-status"></div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th><span class="bi-inline"><span class="lang-en">Conservation Rule</span><span class="lang-vi">Nguyên Tắc Bảo Quản</span></span></th>
+              <th><span class="bi-inline"><span class="lang-en">Museum Protocol</span><span class="lang-vi">Chuẩn Bảo Tàng Khuyên Dùng</span></span></th>
+              <th><span class="bi-inline"><span class="lang-en">Avoid Strictly</span><span class="lang-vi">Điều Tuyệt Đối Tránh</span></span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong><span class="bi-inline"><span class="lang-en">Mounting Method</span><span class="lang-vi">Kỹ Thuật Bồi &amp; Lồng Khung</span></span></strong></td>
+              <td><span class="bi"><span class="lang-en">Float-mount with reversible Japanese kozo paper T-hinges and wheat starch paste inside an 8-ply rag mat spacer.</span><span class="lang-vi">Treo nổi (float-mount) bằng bản lề giấy kozo Nhật và hồ tinh bột lúa mì, giữ khe thoáng 4–6 mm dưới mặt kính.</span></span></td>
+              <td><span class="bi"><span class="lang-en">Never heat-press or dry-mount onto foam board; heat cracks the điệp shell layer.</span><span class="lang-vi">Không ép plastic, không bồi nhiệt hay dán keo kín mặt sau làm nứt lớp điệp.</span></span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="bi-inline"><span class="lang-en">Light &amp; UV Exposure</span><span class="lang-vi">Ánh Sáng &amp; Tia Cực Tím</span></span></strong></td>
+              <td><span class="bi"><span class="lang-en">Use 99% UV-filtering museum acrylic or glass; maintain ambient indoor illumination under 150 lux.</span><span class="lang-vi">Dùng kính bảo tàng lọc 99% tia UV; treo nơi ánh sáng gián tiếp dịu nhẹ (dưới 150 lux).</span></span></td>
+              <td><span class="bi"><span class="lang-en">Direct sunlight bleaches botanical hoa hòe yellow and lá chàm indigo within months.</span><span class="lang-vi">Ánh nắng trực tiếp chiếu vào làm phai vàng hoa hòe và xanh chàm thảo mộc.</span></span></td>
+            </tr>
+            <tr>
+              <td><strong><span class="bi-inline"><span class="lang-en">International Transit</span><span class="lang-vi">Vận Chuyển Đường Xa</span></span></strong></td>
+              <td><span class="bi"><span class="lang-en">Ship flat between acid-free glassine interleaving and archival boards, or loosely rolled around a 12 cm archival core.</span><span class="lang-vi">Đóng gói phẳng kẹp giấy glassine trung tính giữa hai tấm ván cứng, hoặc cuộn lỏng lõi đường kính tối thiểu 12 cm.</span></span></td>
+              <td><span class="bi"><span class="lang-en">Tight narrow mailing tubes (&lt;6 cm) crease and flake the mineral điệp coating.</span><span class="lang-vi">Cuộn chặt vào ống nhỏ (&lt;6 cm) gây gãy nếp và bong lớp bột điệp bề mặt.</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5: ARTISAN VERIFICATION, WORKSHOPS & COLLECTOR DOSSIER
+         ============================================================ -->
+    <section id="sec-workshops" class="section-block">
+      <div class="section-header">
+        <h2 class="section-title">
+          <span class="bi">
+            <span class="lang-en">5. Artisan Verification &amp; Bắc Ninh Workshops</span>
+            <span class="lang-vi">5. Kiểm Định Nghệ Nhân &amp; Xưởng Tranh Bắc Ninh</span>
+          </span>
+        </h2>
+        <div class="section-lede bi">
+          <span class="lang-en">Every authentic sheet bears four physical signatures of Song Hồ woodblock craft. Below are the verified family workshops and preservation guild in Đông Hồ Village, Thuận Thành, Bắc Ninh.</span>
+          <span class="lang-vi">Mỗi bức tranh Đông Hồ đích thực đều mang bốn dấu hiệu thủ công không thể sao chép bằng in công nghiệp. Dưới đây là địa chỉ các xưởng nghệ nhân và trung tâm bảo tồn uy tín tại làng Đông Hồ, Thuận Thành, Bắc Ninh.</span>
+        </div>
+      </div>
+
+      <!-- Authenticity Checklist -->
+      <div class="kpi-grid">
+        <div class="washi-card">
+          <div class="label"><span class="bi-inline"><span class="lang-en">Check 01 · Reverse Bleed</span><span class="lang-vi">Kiểm Tra 01 · Thấm Mặt Sau</span></span></div>
+          <div class="bi" style="font-size: 0.9rem;">
+            <span class="lang-en">Natural mineral inks penetrate slightly into porous dó fibers, visible softly on the reverse without oily haloes.</span>
+            <span class="lang-vi">Màu khoáng thấm nhẹ vào thớ giấy dó khi soi mặt sau, hoàn toàn không có quầng dầu mực công nghiệp.</span>
+          </div>
+        </div>
+        <div class="washi-card">
+          <div class="label"><span class="bi-inline"><span class="lang-en">Check 02 · Điệp Brushwork</span><span class="lang-vi">Kiểm Tra 02 · Vân Chổi Điệp</span></span></div>
+          <div class="bi" style="font-size: 0.9rem;">
+            <span class="lang-en">Tilt the sheet toward light: pine-needle brush tracks and natural seashell mica flecks shimmer delicately.</span>
+            <span class="lang-vi">Nghiêng tranh dưới ánh sáng thấy rõ đường chổi lá thông mịn và hạt vỏ điệp óng ánh tự nhiên.</span>
+          </div>
+        </div>
+        <div class="washi-card">
+          <div class="label"><span class="bi-inline"><span class="lang-en">Check 03 · Block Registration</span><span class="lang-vi">Kiểm Tra 03 · Độ Lệch Thủ Công</span></span></div>
+          <div class="bi" style="font-size: 0.9rem;">
+            <span class="lang-en">Hand-stamped woodblocks show subtle 0.5–1.5 mm registration variance and crisp tactile ink ridges at the edge of strokes.</span>
+            <span class="lang-vi">Đóng ván bằng tay để lại độ xê dịch 0,5–1,5 mm tự nhiên và gờ nét sắc đặc trưng của bản khắc gỗ.</span>
+          </div>
+        </div>
+        <div class="washi-card">
+          <div class="label"><span class="bi-inline"><span class="lang-en">Check 04 · Dấu Triện Seal</span><span class="lang-vi">Kiểm Tra 04 · Dấu Triện Đỏ</span></span></div>
+          <div class="bi" style="font-size: 0.9rem;">
+            <span class="lang-en">Stamped in cinnabar seal paste alongside the workshop serial register and hand-signed provenance certificate.</span>
+            <span class="lang-vi">Đóng dấu triện son của gia tộc nghệ nhân kèm mã lưu trữ xưởng và giấy chứng nhận xuất xứ ký tay.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bắc Ninh Craft Master Workshops -->
+      <div class="workshop-grid">
+        <article class="workshop-card">
+          <div class="card-top-row">
+            <span class="tag tag-seal"><span class="bi-inline"><span class="lang-en">Seal Code · NDC-BH</span><span class="lang-vi">Mã Triện · NDC-BH</span></span></span>
+            <span class="tag"><span class="bi-inline"><span class="lang-en">20th-Gen Lineage</span><span class="lang-vi">Gia Tộc 20 Đời</span></span></span>
+          </div>
+          <h3 class="card-title">
+            <span class="bi">
+              <span class="lang-en">Nguyễn Đăng Lineage Master Workshop</span>
+              <span class="lang-vi">Xưởng Tranh Nghệ Nhân Ưu Tú Nguyễn Đăng Chế</span>
+            </span>
+          </h3>
+          <div class="bi" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <span class="lang-en">Guardian of over 800 antique carved woodblocks, producing museum-grade heirloom prints and running the private Đông Hồ Folk Painting Center in Đông Khê hamlet.</span>
+            <span class="lang-vi">Lưu giữ hơn 800 bản khắc gỗ cổ quý hiếm, chế tác tranh sưu tập chuẩn bảo tàng và vận hành Trung tâm Giao lưu Văn hóa Tranh dân gian Đông Hồ.</span>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.78rem; padding-top: var(--space-sm); border-top: var(--rule-linen);">
+            <div><strong><span class="bi-inline"><span class="lang-en">Address:</span><span class="lang-vi">Địa chỉ:</span></span></strong> Đông Khê, Song Hồ, Thuận Thành, Bắc Ninh</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Desk Phone:</span><span class="lang-vi">Điện thoại:</span></span></strong> +84 (0) 222 377 1838</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Email:</span><span class="lang-vi">Thư điện tử:</span></span></strong> studio@nguyendang-dongho.vn</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Hours:</span><span class="lang-vi">Giờ đón khách:</span></span></strong> 08:00–17:30 ICT (Daily)</div>
+          </div>
+        </article>
+
+        <article class="workshop-card">
+          <div class="card-top-row">
+            <span class="tag tag-seal"><span class="bi-inline"><span class="lang-en">Seal Code · NHQ-SH</span><span class="lang-vi">Mã Triện · NHQ-SH</span></span></span>
+            <span class="tag"><span class="bi-inline"><span class="lang-en">Heritage Studio</span><span class="lang-vi">Gia Đình Nghệ Nhân</span></span></span>
+          </div>
+          <h3 class="card-title">
+            <span class="bi">
+              <span class="lang-en">Nguyễn Hữu Heritage Craft Studio</span>
+              <span class="lang-vi">Xưởng Tranh Nghệ Nhân Nguyễn Hữu Quả (Dòng Nguyễn Hữu Sam)</span>
+            </span>
+          </h3>
+          <div class="bi" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <span class="lang-en">Renowned for hand-grinding Thiên Thai red pebbles, natural indigo vats, and fine polychrome stamping of large-scale Carp &amp; Lunar New Year editions.</span>
+            <span class="lang-vi">Nổi tiếng với kỹ thuật giã sỏi son đồi Thiên Thai, ủ chàm tự nhiên và kỹ thuật in nhiều bản màu sắc nét trên khổ tranh lớn Lý Ngư &amp; Tranh Tết.</span>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.78rem; padding-top: var(--space-sm); border-top: var(--rule-linen);">
+            <div><strong><span class="bi-inline"><span class="lang-en">Address:</span><span class="lang-vi">Địa chỉ:</span></span></strong> Đông Hồ Village, Song Hồ, Thuận Thành, Bắc Ninh</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Desk Phone:</span><span class="lang-vi">Điện thoại:</span></span></strong> +84 (0) 222 377 1422</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Email:</span><span class="lang-vi">Thư điện tử:</span></span></strong> workshop@nguyenhuu-dongho.vn</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Hours:</span><span class="lang-vi">Giờ đón khách:</span></span></strong> 08:30–17:00 ICT (Mon–Sun)</div>
+          </div>
+        </article>
+
+        <article class="workshop-card">
+          <div class="card-top-row">
+            <span class="tag tag-seal"><span class="bi-inline"><span class="lang-en">Seal Code · SHG-VR</span><span class="lang-vi">Mã Triện · SHG-VR</span></span></span>
+            <span class="tag"><span class="bi-inline"><span class="lang-en">Archival Registry</span><span class="lang-vi">Hồ Sơ Kiểm Định</span></span></span>
+          </div>
+          <h3 class="card-title">
+            <span class="bi">
+              <span class="lang-en">Đông Hồ Folk Painting Conservation Center</span>
+              <span class="lang-vi">Trung Tâm Bảo Tồn Tranh Dân Gian Đông Hồ</span>
+            </span>
+          </h3>
+          <div class="bi" style="font-size: 0.9rem; color: var(--on-surface-variant);">
+            <span class="lang-en">Coordinates overseas museum loans, bilingual provenance certificates, export packaging inspection, and woodblock heritage documentation along the Đuống River.</span>
+            <span class="lang-vi">Điều phối trưng bày bảo tàng quốc tế, cấp chứng nhận xuất xứ song ngữ, kiểm định đóng gói xuất khẩu và lưu trữ tư liệu mộc bản ven sông Đuống.</span>
+          </div>
+          <div style="font-family: var(--font-label); font-size: 0.78rem; padding-top: var(--space-sm); border-top: var(--rule-linen);">
+            <div><strong><span class="bi-inline"><span class="lang-en">Address:</span><span class="lang-vi">Địa chỉ:</span></span></strong> Song Hồ Commune, Thuận Thành Town, Bắc Ninh</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Desk Phone:</span><span class="lang-vi">Điện thoại:</span></span></strong> +84 (0) 222 377 2090</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Email:</span><span class="lang-vi">Thư điện tử:</span></span></strong> archive@dongho-conservation.vn</div>
+            <div><strong><span class="bi-inline"><span class="lang-en">Hours:</span><span class="lang-vi">Giờ đón khách:</span></span></strong> 08:00–16:30 ICT (Tue–Sun)</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         COLLECTOR ACQUISITION & VERIFICATION DOSSIER
+         ============================================================ -->
+    <section id="sec-dossier" class="section-block">
+      <div class="dossier-panel">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-md);">
+          <div>
+            <p class="kicker" style="margin-bottom: var(--space-xs);">
+              <span class="bi-inline"><span class="lang-en">Collector Acquisition Shortlist</span><span class="lang-vi">Hồ Sơ Tuyển Chọn &amp; Đặt Tranh</span></span>
+            </p>
+            <h2 class="section-title">
+              <span class="bi">
+                <span class="lang-en">Your Acquisition &amp; Provenance Dossier</span>
+                <span class="lang-vi">Danh Sách Tranh Tuyển Chọn &amp; Yêu Cầu Kiểm Định</span>
+              </span>
+            </h2>
+          </div>
+          <div id="dossier-total-display" class="price-figure"></div>
+        </div>
+
+        <div id="shortlist-container" class="shortlist-items"></div>
+
+        <div class="split-panel">
+          <div class="field-group">
+            <label class="field-label" for="collector-name">
+              <span class="bi-inline"><span class="lang-en">Collector / Institution Name</span><span class="lang-vi">Tên Nhà Sưu Tập / Tổ Chức</span></span>
+            </label>
+            <input type="text" id="collector-name" class="field-input" oninput="saveUserNotes()">
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="framing-option">
+              <span class="bi-inline"><span class="lang-en">Archival Packaging &amp; Mounting</span><span class="lang-vi">Quy Cách Đóng Gói &amp; Bồi Tranh</span></span>
+            </label>
+            <select id="framing-option" class="field-select" onchange="saveUserNotes()"></select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="collector-notes">
+            <span class="bi-inline"><span class="lang-en">Workshop Request Notes (Workshop choice, shipping destination, certification)</span><span class="lang-vi">Ghi Chú Gửi Nghệ Nhân (Xưởng mong muốn, quốc gia nhận tranh, chứng nhận)</span></span>
+          </label>
+          <textarea id="collector-notes" class="field-textarea" oninput="saveUserNotes()"></textarea>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-primary" onclick="exportDossierTxt()">
+            <span class="bi-inline"><span class="lang-en">Download Inquiry Dossier (.txt)</span><span class="lang-vi">Tải Hồ Sơ Đặt Tranh (.txt)</span></span>
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="copyDossierSummary()">
+            <span class="bi-inline"><span class="lang-en">Copy Summary</span><span class="lang-vi">Sao Chép Tóm Tắt</span></span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="clear-shortlist-btn" onclick="clearShortlistTwoStep(this)">
+            <span class="bi-inline"><span class="lang-en">Clear Shortlist</span><span class="lang-vi">Xóa Danh Sách</span></span>
+          </button>
+        </div>
+
+        <div id="dossier-feedback" class="inline-status" style="display: none;" role="status"></div>
+      </div>
+    </section>
+
+    <footer class="footer-colophon">
+      <div class="bi">
+        <span class="lang-en"><strong>Sources &amp; Cultural Provenance:</strong> Craft methods, wood species, and pigment recipes follow documented Northern Vietnamese folk woodblock practice in Đông Hồ Village (Song Hồ Ward, Thuận Thành Town, Bắc Ninh Province), recognized in Vietnam's National Intangible Cultural Heritage registry.</span>
+        <span class="lang-vi"><strong>Nguồn Tư Liệu &amp; Xuất Xứ Văn Hóa:</strong> Quy trình xeo giấy dó, quét điệp, chất liệu gỗ thị/gỗ mỡ và công thức pha màu tự nhiên được biên soạn theo di sản nghề làm tranh dân gian Đông Hồ tại phường Song Hồ, thị xã Thuận Thành, tỉnh Bắc Ninh.</span>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================================================================
+       DATASET: 8 AUTHENTIC ĐÔNG HỒ WOODBLOCK PRINTS
+       ======================================================================== */
+    const PRINTS_DATA = [
+      {
+        id: `DH-01`,
+        titleEn: `Mouse Wedding`,
+        titleVi: `Đám Cưới Chuột`,
+        genre: `satire`,
+        genreEn: `Satire & Folk Wit`,
+        genreVi: `Tranh Châm Biếm`,
+        editionEn: `Heritage Woodblock Restrike · Seal Verified`,
+        editionVi: `In Từ Ván Cổ Truyền Thống · Có Dấu Triện`,
+        blocks: 5,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 145,
+        priceVnd: `3,600,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Đăng Lineage Workshop (NDC-BH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Đăng Chế (NDC-BH)`,
+        descEn: `Vietnam's most celebrated folk satire: a joyful mouse wedding procession must pay tribute of a bird and a fish to a watchful cat mandarin so the ceremony may pass safely.`,
+        descVi: `Kiệt tác châm biếm dân gian nổi tiếng nhất: đoàn rước dâu nhà chuột thổi kèn khiêng võng tưng bừng nhưng vẫn phải dâng chim dâng cá cho mèo quan để giữ yên lễ cưới.`,
+        symbolismEn: `Clever humor balancing social hierarchy, diplomacy, and communal resilience.`,
+        symbolismVi: `Tiếng cười hóm hỉnh về sự khéo léo, hòa thuận và ứng xử trước quyền thế.`
+      },
+      {
+        id: `DH-02`,
+        titleEn: `Yin-Yang Golden Pig`,
+        titleVi: `Lợn Ăn Cây Ráy (Lợn Âm Dương)`,
+        genre: `auspicious`,
+        genreEn: `Auspicious Wishes`,
+        genreVi: `Tranh Chúc Tụng`,
+        editionEn: `Master-Carved Traditional Edition`,
+        editionVi: `Ấn Bản Truyền Thống Nghệ Nhân Đóng Tay`,
+        blocks: 4,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 135,
+        priceVnd: `3,350,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Hữu Heritage Studio (NHQ-SH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Hữu Quả (NHQ-SH)`,
+        descEn: `A plump sow adorned with swirling yin-yang spiral medallions feeds beside broad wild taro leaves with two piglets—an iconic Tết blessing for prosperity and family harmony.`,
+        descVi: `Chú lợn nái mũm mĩm mang xoáy âm dương trên thân đứng bên tàu lá ráy xanh cùng đàn con, tượng trưng cho ước vọng no đủ, sung túc và sum vầy ngày Tết.`,
+        symbolismEn: `Fertility, earthly abundance, and the balanced cycle of yin and yang.`,
+        symbolismVi: `Biểu trưng của tài lộc, sinh sôi nảy nở và sự cân bằng âm dương.`
+      },
+      {
+        id: `DH-03`,
+        titleEn: `Harvesting Coconuts`,
+        titleVi: `Hứng Dừa`,
+        genre: `rural`,
+        genreEn: `Rural Daily Life`,
+        genreVi: `Tranh Sinh Hoạt`,
+        editionEn: `Heritage Woodblock Restrike · Seal Verified`,
+        editionVi: `In Từ Ván Khắc Truyền Thống · Có Dấu Triện`,
+        blocks: 5,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 140,
+        priceVnd: `3,500,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Đăng Lineage Workshop (NDC-BH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Đăng Chế (NDC-BH)`,
+        descEn: `A playful rural scene capturing domestic joy: a father climbs a curving coconut palm tossing fruit while his wife lifts her traditional skirt to catch them beside cheering children.`,
+        descVi: `Bức họa sinh hoạt đồng quê rộn rã tiếng cười: người chồng trèo dừa hái quả tung xuống, người vợ vén váy hứng dừa đầy ắp niềm vui bên hai đứa trẻ thơ ngây.`,
+        symbolismEn: `Domestic affection, shared labor, and joyful simplicity in village life.`,
+        symbolismVi: `Tình cảm vợ chồng gắn bó, lao động lạc quan và hạnh phúc bình dị.`
+      },
+      {
+        id: `DH-04`,
+        titleEn: `Carp Looking at the Moon`,
+        titleVi: `Lý Ngư Vọng Nguyệt`,
+        genre: `fengshui`,
+        genreEn: `Feng Shui & Contemplative`,
+        genreVi: `Tranh Thờ & Phong Thủy`,
+        editionEn: `Large Scholarly Format · Pair Compatible`,
+        editionVi: `Khổ Lớn Sưu Tập · Có Thể Treo Đối Xứng`,
+        blocks: 4,
+        widthCm: 52,
+        heightCm: 32,
+        priceUsd: 195,
+        priceVnd: `4,850,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Hữu Heritage Studio (NHQ-SH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Hữu Quả (NHQ-SH)`,
+        descEn: `A luminous golden-vermilion carp glides beneath lotus blossoms, gazing at the moon's reflection shimmering on tranquil water—a timeless emblem of scholarly focus.`,
+        descVi: `Cá chép đỏ son uốn lượn giữa đầm sen thanh tịnh, ngước nhìn vầng trăng tròn in bóng dưới đáy nước—biểu tượng cao đẹp của chí hướng khoa bảng và sự thanh tao.`,
+        symbolismEn: `Perseverance, scholarly elevation, and pursuit of luminous truth.`,
+        symbolismVi: `Tinh thần vượt vũ môn, khát vọng vươn tới chân thiện mỹ.`
+      },
+      {
+        id: `DH-05`,
+        titleEn: `Glory & Prosperity (Child with Rooster)`,
+        titleVi: `Vinh Hoa (Em Bé Ôm Gà)`,
+        genre: `auspicious`,
+        genreEn: `Auspicious Wishes`,
+        genreVi: `Tranh Chúc Tụng`,
+        editionEn: `Tết Pair Volume I · Seal Verified`,
+        editionVi: `Bộ Tranh Tết Đôi (Bức I) · Có Dấu Triện`,
+        blocks: 5,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 145,
+        priceVnd: `3,600,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Đăng Lineage Workshop (NDC-BH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Đăng Chế (NDC-BH)`,
+        descEn: `A rosy-cheeked child cradles a proud rooster crowned in vermilion, traditionally paired with Phú Quý to invoke honor, literary success, and the five Confucian virtues.`,
+        descVi: `Bé trai khôi ngô ôm gà trống mào đỏ rực rỡ—thường treo đối xứng cùng tranh Phú Quý mỗi dịp xuân về để cầu chúc công danh, đạo đức và sự đỗ đạt.`,
+        symbolismEn: `Five noble virtues of the rooster: scholarship, valor, benevolence, loyalty, trust.`,
+        symbolismVi: `Ngũ đức của gà trống: Văn, Vũ, Dũng, Nhân, Tín và niềm vui gia đạo.`
+      },
+      {
+        id: `DH-06`,
+        titleEn: `Wealth & Honor (Child with Duck)`,
+        titleVi: `Phú Quý (Em Bé Ôm Vịt)`,
+        genre: `auspicious`,
+        genreEn: `Auspicious Wishes`,
+        genreVi: `Tranh Chúc Tụng`,
+        editionEn: `Tết Pair Volume II · Seal Verified`,
+        editionVi: `Bộ Tranh Tết Đôi (Bức II) · Có Dấu Triện`,
+        blocks: 5,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 145,
+        priceVnd: `3,600,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Đăng Lineage Workshop (NDC-BH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Đăng Chế (NDC-BH)`,
+        descEn: `Companion print to Vinh Hoa: a smiling child holds a plump duck beneath a blooming pink lotus blossom, wishing the household enduring serenity and material grace.`,
+        descVi: `Bức tranh cặp của Vinh Hoa: bé gái hiền hòa ôm vịt dưới cành sen nở rộ, gửi gắm lời chúc gia đình an khang, phú quý và hòa thuận dài lâu.`,
+        symbolismEn: `Lotus purity paired with gentle abundance and household peace.`,
+        symbolismVi: `Sự thanh cao của hoa sen hòa quyện cùng phúc lộc và bình an.`
+      },
+      {
+        id: `DH-07`,
+        titleEn: `The Jealousy Dispute`,
+        titleVi: `Đánh Ghen`,
+        genre: `satire`,
+        genreEn: `Satire & Folk Wit`,
+        genreVi: `Tranh Châm Biếm`,
+        editionEn: `Folk Satire Series · Archival Restrike`,
+        editionVi: `Dòng Tranh Châm Biếm · Bản In Chuẩn Bảo Tàng`,
+        blocks: 4,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 130,
+        priceVnd: `3,250,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Đông Hồ Conservation Center (SHG-VR)`,
+        workshopVi: `Trung Tâm Bảo Tồn Đông Hồ (SHG-VR)`,
+        descEn: `A spirited village comedy depicting a flustered husband caught between an angry first wife brandishing shears and a younger bride—carved with bold diagonal energy.`,
+        descVi: `Bức biếm họa dân gian sống động khắc họa cảnh người chồng lúng túng giữa vợ cả cầm kéo giận dữ và người vợ trẻ, nét khắc dứt khoát giàu tính sân khấu.`,
+        symbolismEn: `Moral cautionary tale mocking vanity, polygamy, and domestic discord.`,
+        symbolismVi: `Lời răn nhẹ nhàng nhưng sâu cay về nếp sống gia phong thủy chung.`
+      },
+      {
+        id: `DH-08`,
+        titleEn: `The Toad Scholar`,
+        titleVi: `Thầy Đồ Cóc`,
+        genre: `fengshui`,
+        genreEn: `Feng Shui & Contemplative`,
+        genreVi: `Tranh Thờ & Phong Thủy`,
+        editionEn: `Scholarly Allegory Series · Seal Verified`,
+        editionVi: `Dòng Tranh Học Vấn · Có Dấu Triện`,
+        blocks: 4,
+        widthCm: 37,
+        heightCm: 26,
+        priceUsd: 150,
+        priceVnd: `3,750,000₫`,
+        pigments: [`diep`, `vermilion`, `gardenia`, `indigo`, `charcoal`],
+        workshopEn: `Nguyễn Hữu Heritage Studio (NHQ-SH)`,
+        workshopVi: `Xưởng Nghệ Nhân Nguyễn Hữu Quả (NHQ-SH)`,
+        descEn: `An elder toad draped in scholar's robes lectures earnestly from a bamboo platform to rows of attentive frog pupils—honoring rural teachers while playfully poking pedantry.`,
+        descVi: `Cụ cóc mặc áo thụng ngồi sập gụ giảng bài cho đàn học trò nhái bén chăm chú đọc sách—tôn vinh truyền thống hiếu học và nét dí dỏm chốn hương thôn.`,
+        symbolismEn: `Reverence for learning (Tôn sư trọng đạo) tempered with folk wit.`,
+        symbolismVi: `Đề cao truyền thống tôn sư trọng đạo dưới lăng kính hài hước dân dã.`
+      }
+    ];
+
+    /* ========================================================================
+       DATASET: 5 NATURAL MINERAL & BOTANICAL PIGMENTS
+       ======================================================================== */
+    const PIGMENTS_DATA = [
+      {
+        id: `diep`,
+        nameEn: `Scallop Shell White (Điệp)`,
+        nameVi: `Trắng Điệp (Vỏ Điệp Biển)`,
+        swatchVar: `--pigment-diep`,
+        textVar: `--on-surface`,
+        sourceEn: `Pulverized sea scallop shells (Hải Phòng & Quảng Ninh) + glutinous rice paste`,
+        sourceVi: `Vỏ điệp biển nghiền mịn trộn cùng hồ nếp dẻo`,
+        craftEn: `Brushed onto handmade dó sheets with dry pine needles to create an iridescent mica sheen that catches warm candlelight.`,
+        craftVi: `Quét đều trên giấy dó bằng chổi lá thông khô, tạo lớp nền lấp lánh ánh xà cừ cùng vân chổi tinh tế.`,
+        lightfastEn: `Permanent (Mineral Calcium Carbonate)` ,
+        lightfastVi: `Vĩnh cửu (Khoáng Canxi Cacbonat)`
+      },
+      {
+        id: `vermilion`,
+        nameEn: `Thiên Thai Vermilion (Sỏi Son)`,
+        nameVi: `Đỏ Sỏi Son (Đồi Thiên Thai)`,
+        swatchVar: `--pigment-vermilion`,
+        textVar: `--on-primary`,
+        sourceEn: `Iron-rich red hematite pebbles quarried from Thiên Thai Hill, Bắc Ninh`,
+        sourceVi: `Sỏi son tự nhiên khai thác từ đồi Thiên Thai, Bắc Ninh`,
+        craftEn: `Ground slowly in stone mortars for days, washed by decanting, and mixed with boiled rice paste for warm earthy crimson.`,
+        craftVi: `Giã và nghiền mịn trong cối đá nhiều ngày, lắng lọc tạp chất rồi pha hồ nếp tạo sắc đỏ trầm ấm.`,
+        lightfastEn: `Excellent (95+ Museum Rating)`,
+        lightfastVi: `Rất bền màu (Chuẩn Bảo Tàng 95+)`
+      },
+      {
+        id: `gardenia`,
+        nameEn: `Pagoda Flower Yellow (Hoa Hòe)`,
+        nameVi: `Vàng Hoa Hòe & Quả Dành Dành`,
+        swatchVar: `--pigment-gardenia`,
+        textVar: `--on-surface`,
+        sourceEn: `Sun-dried Sophora japonica flower buds & gardenia fruit (Thái Bình / Bắc Ninh)`,
+        sourceVi: `Nụ hoa hòe sao vàng và quả dành dành chín phơi khô`,
+        craftEn: `Simmered in copper pots to yield warm amber-gold pigment; layered over indigo to create lush emerald tones.`,
+        craftVi: `Sắc lấy nước cốt vàng óng tự nhiên; khi in chồng lên lớp chàm sẽ tạo nên sắc xanh lục bảo dịu mắt.`,
+        lightfastEn: `Moderate-Good (Keep from direct sun)`,
+        lightfastVi: `Khá bền (Tránh ánh nắng trực tiếp)`
+      },
+      {
+        id: `indigo`,
+        nameEn: `Fermented Indigo (Lá Chàm)`,
+        nameVi: `Xanh Lá Chàm (Cao Bằng / Lạng Sơn)`,
+        swatchVar: `--pigment-indigo`,
+        textVar: `--on-primary`,
+        sourceEn: `Strobilanthes cusia leaves fermented with slaked lime in highland clay vats`,
+        sourceVi: `Lá chàm vùng cao ủ lên men cùng vôi tôi trong chum sành`,
+        craftEn: `Steeped into deep indigo paste and combined with pagoda-flower yellow or natural verdigris for foliage and robes.`,
+        craftVi: `Lọc lấy tinh bột chàm đậm, kết hợp cùng vàng hoa hòe tạo nên các sắc lam và lục mộc mạc.`,
+        lightfastEn: `High (Archival Botanical Vat Dye)`,
+        lightfastVi: `Độ bền cao (Nhuộm chàm truyền thống)`
+      },
+      {
+        id: `charcoal`,
+        nameEn: `Bamboo-Leaf Black (Than Lá Tre)`,
+        nameVi: `Đen Than Lá Tre & Rơm Nếp`,
+        swatchVar: `--pigment-charcoal`,
+        textVar: `--on-primary`,
+        sourceEn: `Calcined dried bamboo leaves & glutinous rice straw aged in earthen jars`,
+        sourceVi: `Lá tre khô và rơm nếp đốt ủ kín trong chum đất`,
+        craftEn: `Yields velvety, non-reflective sumi black used exclusively for the final gỗ thị key-line block that locks the composition.`,
+        craftVi: `Cho sắc đen trầm không bóng lóa, dùng riêng cho bản ván nét gỗ thị cuối cùng định hình bố cục.`,
+        lightfastEn: `Permanent (Pure Carbon)`,
+        lightfastVi: `Vĩnh cửu (Muội Carbon Nguyên Chất)`
+      }
+    ];
+
+    /* ========================================================================
+       PRINT SIZING DATA
+       ======================================================================== */
+    const SIZING_DATA = [
+      {
+        formatEn: `Standard Folk Folio (Khổ Trung)`,
+        formatVi: `Khổ Trung Truyền Thống`,
+        wCm: 37,
+        hCm: 26,
+        matCm: `50 × 40 cm`,
+        matIn: `20 × 16 in`
+      },
+      {
+        formatEn: `Large Scholarly Sheet (Khổ Đại)`,
+        formatVi: `Khổ Đại Sưu Tập`,
+        wCm: 52,
+        hCm: 32,
+        matCm: `65 × 45 cm`,
+        matIn: `26 × 18 in`
+      },
+      {
+        formatEn: `Four-Season Scroll Set (Tứ Bình)`,
+        formatVi: `Bộ Tứ Bình Treo Đứng`,
+        wCm: 48,
+        hCm: 22,
+        matCm: `60 × 32 cm (×4)`,
+        matIn: `24 × 13 in (×4)`
+      }
+    ];
+
+    /* ========================================================================
+       AUTHENTIC VECTOR WOODBLOCK ILLUSTRATIONS (MULTI-LAYERED BY PLATE)
+       Every color references CSS custom properties in :root!
+       ======================================================================== */
+    function getPrintSvg(printId, includeInteractiveClasses) {
+      const cls = includeInteractiveClasses ? `interactive-woodblock-svg` : `thumb-woodblock-svg`;
+      const seal = `
+        <g class="wb-layer-red">
+          <rect x="314" y="16" width="28" height="28" fill="none" stroke="var(--pigment-vermilion)" stroke-width="1.6"/>
+          <path d="M321 23 H335 M328 20 V38 M322 31 H334" stroke="var(--pigment-vermilion)" stroke-width="1.4" fill="none"/>
+        </g>
+      `;
+      const border = `
+        <rect x="6" y="6" width="348" height="238" fill="var(--pigment-diep)" stroke="var(--pigment-charcoal)" stroke-width="1.5"/>
+        <rect x="11" y="11" width="338" height="228" fill="none" stroke="var(--pigment-ochre)" stroke-width="0.7" stroke-dasharray="4 3"/>
+      `;
+
+      if (printId === `DH-01`) {
+        /* ĐÁM CƯỚI CHUỘT — Mouse Wedding */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Đám Cưới Chuột woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <path d="M30 42 Q78 24 118 46 Q116 86 78 96 Q34 94 30 42 Z" fill="var(--pigment-gardenia)"/>
+            <ellipse cx="185" cy="198" rx="44" ry="16" fill="var(--pigment-gardenia)"/>
+            <rect x="215" y="62" width="18" height="32" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M56 175 L82 142 L95 175 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M126 176 Q175 152 224 176 L212 204 Q175 212 138 204 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M244 168 L286 156 L278 192 L248 192 Z" fill="var(--pigment-vermilion)"/>
+            <circle cx="152" cy="70" r="14" fill="var(--pigment-vermilion)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <path d="M188 68 Q210 56 226 76 Q210 88 188 68 Z" fill="var(--pigment-indigo)"/>
+            <path d="M248 76 Q275 68 294 84 Q276 96 248 76 Z" fill="var(--pigment-verdigris)"/>
+            <ellipse cx="100" cy="206" rx="18" ry="11" fill="var(--pigment-indigo)"/>
+            <ellipse cx="305" cy="204" rx="18" ry="11" fill="var(--pigment-indigo)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Cat Mandarin top left -->
+            <path d="M44 46 L52 28 L66 40 L82 38 L94 26 L102 46 Q116 68 104 92 Q78 106 46 94 Q32 74 44 46 Z"/>
+            <circle cx="63" cy="58" r="3" fill="var(--pigment-charcoal)"/>
+            <circle cx="85" cy="58" r="3" fill="var(--pigment-charcoal)"/>
+            <path d="M68 70 Q74 75 80 70 M40 66 H54 M94 66 H108"/>
+            <path d="M28 96 Q74 114 120 96"/>
+            <!-- Tribute mice top right -->
+            <ellipse cx="164" cy="82" rx="20" ry="13"/>
+            <circle cx="148" cy="70" r="6"/>
+            <path d="M132 76 L118 68 M184 88 Q206 94 214 82"/>
+            <ellipse cx="268" cy="88" rx="22" ry="14"/>
+            <circle cx="252" cy="74" r="6"/>
+            <path d="M214 68 Q232 58 242 74 M290 92 Q314 100 326 88"/>
+            <!-- Lower procession: trumpeter, horse, palanquin -->
+            <path d="M36 184 Q54 152 72 184 Q54 196 36 184 Z"/>
+            <path d="M72 164 L106 150 L106 164 Z"/>
+            <path d="M112 166 L242 152"/>
+            <path d="M132 164 Q175 214 218 164"/>
+            <ellipse cx="176" cy="176" rx="14" ry="9"/>
+            <path d="M106 186 V214 M120 186 V214 M228 182 V214 M242 182 V214"/>
+            <path d="M254 178 Q284 154 316 178 Q304 210 264 206 Z"/>
+            <path d="M266 206 V222 M296 206 V222"/>
+            <path d="M24 224 H336" stroke-width="1.4" stroke-dasharray="8 4"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-02`) {
+        /* LỢN ĂN CÂY RÁY — Yin-Yang Golden Pig */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Yin-Yang Golden Pig woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <path d="M98 112 Q180 62 276 106 Q296 146 270 182 Q180 198 102 174 Q78 144 98 112 Z" fill="var(--pigment-gardenia)"/>
+            <ellipse cx="222" cy="204" rx="26" ry="13" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M132 126 A22 22 0 1 1 176 126 A22 22 0 1 1 132 126 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M204 130 A18 18 0 1 1 240 130 A18 18 0 1 1 204 130 Z" fill="var(--pigment-vermilion)"/>
+            <ellipse cx="164" cy="206" rx="22" ry="11" fill="var(--pigment-vermilion)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <!-- Wild taro leaves (Cây ráy) -->
+            <path d="M36 168 Q24 94 74 64 Q102 106 78 164 Z" fill="var(--pigment-verdigris)"/>
+            <path d="M58 178 Q74 114 114 96 Q116 142 84 184 Z" fill="var(--pigment-indigo)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Taro leaves outline -->
+            <path d="M36 168 Q24 94 74 64 Q102 106 78 164 Z"/>
+            <path d="M68 92 L58 214 M48 116 L66 126 M84 114 L66 128"/>
+            <!-- Mother Pig -->
+            <path d="M96 132 Q108 82 184 76 Q268 74 294 128 Q304 156 282 178 Q210 192 124 182 Q92 168 96 132 Z"/>
+            <!-- Snout & Ear -->
+            <path d="M96 134 L76 142 L80 158 L104 156"/>
+            <path d="M116 98 Q128 66 150 86 Q138 106 116 98 Z"/>
+            <circle cx="110" cy="126" r="3.5" fill="var(--pigment-charcoal)"/>
+            <!-- Yin-Yang swirls -->
+            <circle cx="154" cy="126" r="22"/>
+            <path d="M154 104 Q166 115 154 126 Q142 137 154 148"/>
+            <circle cx="154" cy="115" r="3" fill="var(--pigment-charcoal)"/>
+            <circle cx="154" cy="137" r="3" fill="var(--pigment-charcoal)"/>
+            <circle cx="222" cy="130" r="18"/>
+            <path d="M222 112 Q232 121 222 130 Q212 139 222 148"/>
+            <!-- Trotters & Piglets -->
+            <path d="M126 182 L120 212 M146 184 L144 214 M254 180 L250 212 M274 176 L276 210"/>
+            <path d="M294 126 Q314 118 308 138"/>
+            <ellipse cx="164" cy="206" rx="22" ry="11"/>
+            <ellipse cx="222" cy="204" rx="26" ry="13"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-03`) {
+        /* HỨNG DỪA — Harvesting Coconuts */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Harvesting Coconuts woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <path d="M74 224 Q94 134 148 54 L164 60 Q112 138 96 224 Z" fill="var(--pigment-gardenia)"/>
+            <circle cx="168" cy="116" r="10" fill="var(--pigment-gardenia)"/>
+            <circle cx="204" cy="144" r="10" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M188 158 L256 158 L244 210 L196 210 Z" fill="var(--pigment-vermilion)"/>
+            <circle cx="148" cy="72" r="11" fill="var(--pigment-vermilion)"/>
+            <path d="M268 184 Q282 164 296 184 L292 216 L272 216 Z" fill="var(--pigment-vermilion)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <path d="M148 54 Q94 26 52 54 Q98 54 148 54 Z" fill="var(--pigment-verdigris)"/>
+            <path d="M154 54 Q174 18 232 34 Q188 48 154 54 Z" fill="var(--pigment-verdigris)"/>
+            <path d="M158 58 Q216 54 252 84 Q202 76 158 58 Z" fill="var(--pigment-indigo)"/>
+            <path d="M138 60 Q94 74 72 104 Q112 86 138 60 Z" fill="var(--pigment-verdigris)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Coconut palm trunk & fronds -->
+            <path d="M74 224 Q94 134 148 54 M96 224 Q112 138 164 60"/>
+            <path d="M148 54 Q94 26 52 54 M154 54 Q174 18 232 34 M158 58 Q216 54 252 84 M138 60 Q94 74 72 104"/>
+            <!-- Climber -->
+            <circle cx="136" cy="74" r="9"/>
+            <path d="M126 84 L106 106 L116 122 M136 86 L154 78"/>
+            <!-- Falling coconuts -->
+            <circle cx="168" cy="116" r="10"/>
+            <circle cx="204" cy="144" r="10"/>
+            <!-- Mother catching -->
+            <circle cx="222" cy="134" r="11"/>
+            <path d="M210 146 L186 164 L256 164 L234 146"/>
+            <path d="M196 164 L196 218 M244 164 L244 218 M210 218 V226 M232 218 V226"/>
+            <!-- Children -->
+            <circle cx="282" cy="166" r="9"/>
+            <path d="M270 178 L256 164 M294 178 L308 164 M272 184 V222 M292 184 V222"/>
+            <path d="M32 226 H328" stroke-width="1.4"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-04`) {
+        /* LÝ NGƯ VỌNG NGUYỆT — Carp Looking at the Moon */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Carp Looking at the Moon woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <circle cx="268" cy="186" r="24" fill="var(--pigment-gardenia)"/>
+            <path d="M110 120 Q168 92 224 128 Q194 168 124 152 Z" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M98 118 Q154 74 236 120 Q206 168 122 156 Q88 142 98 118 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M62 88 Q84 106 98 122 Q74 134 52 146 Q68 116 62 88 Z" fill="var(--pigment-vermilion-soft)"/>
+            <path d="M236 42 Q256 62 238 82 Q220 64 236 42 Z" fill="var(--pigment-vermilion)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <ellipse cx="146" cy="52" rx="34" ry="12" fill="var(--pigment-verdigris)"/>
+            <path d="M28 198 Q78 184 130 198 Q182 212 234 198 Q286 184 334 198" fill="none" stroke="var(--pigment-indigo)" stroke-width="4"/>
+            <path d="M40 214 Q96 202 152 214 Q208 226 264 214 Q304 206 328 214" fill="none" stroke="var(--pigment-indigo-soft)" stroke-width="3"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Lotus & stems -->
+            <ellipse cx="146" cy="52" rx="34" ry="12"/>
+            <path d="M146 64 V104 M236 82 V124"/>
+            <path d="M236 42 Q256 62 238 82 Q220 64 236 42 Z"/>
+            <!-- Carp body & scales -->
+            <path d="M98 118 Q154 74 236 120 Q206 168 122 156 Q88 142 98 118 Z"/>
+            <path d="M62 88 Q84 106 98 122 Q74 134 52 146 Q68 116 62 88 Z"/>
+            <circle cx="212" cy="126" r="4" fill="var(--pigment-charcoal)"/>
+            <path d="M196 110 Q188 132 198 152"/>
+            <path d="M138 114 Q146 124 138 136 M156 110 Q164 122 156 136 M174 112 Q182 124 174 138"/>
+            <path d="M150 96 L176 74 L196 98"/>
+            <path d="M236 132 Q254 142 256 156"/>
+            <!-- Moon reflection in ripples -->
+            <circle cx="268" cy="186" r="24" stroke-dasharray="6 4"/>
+            <path d="M28 198 Q78 184 130 198 Q182 212 234 198 Q286 184 334 198"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-05`) {
+        /* VINH HOA — Child with Rooster */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Vinh Hoa Child with Rooster woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <circle cx="152" cy="108" r="34" fill="var(--pigment-gardenia)"/>
+            <path d="M210 112 Q254 84 282 114 Q266 154 220 156 Z" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M118 132 H186 L196 204 H108 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M218 82 Q232 64 246 78 Q258 68 264 86 Q242 96 218 82 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M268 118 Q298 102 314 132" stroke="var(--pigment-vermilion)" stroke-width="6" fill="none"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <path d="M262 118 Q304 124 314 164 Q278 156 262 118 Z" fill="var(--pigment-indigo)"/>
+            <path d="M44 82 Q66 56 88 82 Q66 106 44 82 Z" fill="var(--pigment-verdigris)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Child -->
+            <circle cx="152" cy="88" r="24"/>
+            <path d="M138 66 Q152 54 166 66"/>
+            <circle cx="143" cy="86" r="2.5" fill="var(--pigment-charcoal)"/>
+            <circle cx="161" cy="86" r="2.5" fill="var(--pigment-charcoal)"/>
+            <path d="M146 98 Q152 103 158 98"/>
+            <path d="M124 114 L108 206 H196 L180 114 Z"/>
+            <path d="M132 206 V224 M172 206 V224"/>
+            <!-- Rooster -->
+            <circle cx="232" cy="100" r="14"/>
+            <path d="M218 102 L204 106 L218 112"/>
+            <path d="M222 86 Q234 66 248 80 Q258 70 262 88"/>
+            <path d="M224 114 Q256 106 278 134 Q264 166 226 160 Q206 144 224 114 Z"/>
+            <path d="M274 128 Q308 108 316 146 M276 138 Q304 134 312 164"/>
+            <path d="M238 160 V184 M254 160 V184"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-06`) {
+        /* PHÚ QUÝ — Child with Duck */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="Phú Quý Child with Duck woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <path d="M180 118 H248 L258 202 H170 Z" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M74 62 Q96 36 118 62 Q96 86 74 62 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M92 146 L72 152 L92 158 Z" fill="var(--pigment-vermilion)"/>
+            <circle cx="214" cy="88" r="22" fill="var(--pigment-vermilion-soft)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <ellipse cx="136" cy="158" rx="34" ry="20" fill="var(--pigment-indigo)"/>
+            <ellipse cx="64" cy="108" rx="28" ry="12" fill="var(--pigment-verdigris)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Lotus -->
+            <path d="M74 62 Q96 36 118 62 Q96 86 74 62 Z"/>
+            <path d="M96 84 V140 M64 118 V192"/>
+            <ellipse cx="64" cy="108" rx="28" ry="12"/>
+            <!-- Child -->
+            <circle cx="214" cy="88" r="23"/>
+            <circle cx="205" cy="86" r="2.5" fill="var(--pigment-charcoal)"/>
+            <circle cx="223" cy="86" r="2.5" fill="var(--pigment-charcoal)"/>
+            <path d="M208 98 Q214 103 220 98"/>
+            <path d="M184 112 L170 202 H258 L244 112 Z"/>
+            <path d="M194 202 V222 M234 202 V222"/>
+            <!-- Duck -->
+            <circle cx="106" cy="144" r="12"/>
+            <path d="M94 146 L72 152 L94 158"/>
+            <ellipse cx="140" cy="158" rx="34" ry="20"/>
+            <path d="M166 146 L186 134"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      if (printId === `DH-07`) {
+        /* ĐÁNH GHEN — The Jealousy Dispute */
+        return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="The Jealousy Dispute woodblock illustration">
+          ${border}
+          <g class="wb-layer-yellow">
+            <path d="M150 96 H204 L212 204 H142 Z" fill="var(--pigment-gardenia)"/>
+          </g>
+          <g class="wb-layer-red">
+            <path d="M56 104 L118 98 L128 204 L46 204 Z" fill="var(--pigment-vermilion)"/>
+            <path d="M236 106 L292 112 L302 206 L228 206 Z" fill="var(--pigment-vermilion-soft)"/>
+          </g>
+          <g class="wb-layer-indigo">
+            <path d="M138 118 L216 118 L212 162 L142 162 Z" fill="var(--pigment-indigo)"/>
+          </g>
+          <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Angry wife left with shears -->
+            <circle cx="88" cy="76" r="16"/>
+            <path d="M56 104 L118 98 L128 204 L46 204 Z"/>
+            <path d="M116 110 L154 88 M146 76 L166 92 M146 94 L168 78"/>
+            <!-- Husband center -->
+            <circle cx="177" cy="76" r="16"/>
+            <path d="M150 96 H204 L212 204 H142 Z"/>
+            <path d="M150 112 L130 96 M204 112 L226 104"/>
+            <!-- Younger wife right -->
+            <circle cx="264" cy="84" r="15"/>
+            <path d="M236 106 L292 112 L302 206 L228 206 Z"/>
+            <path d="M40 218 H320" stroke-width="1.4"/>
+          </g>
+          ${seal}
+        </svg>`;
+      }
+
+      /* DH-08: THẦY ĐỒ CÓC — The Toad Scholar */
+      return `<svg viewBox="0 0 360 250" class="${cls}" role="img" aria-label="The Toad Scholar woodblock illustration">
+        ${border}
+        <g class="wb-layer-yellow">
+          <rect x="44" y="138" width="124" height="58" fill="var(--pigment-gardenia)"/>
+          <ellipse cx="232" cy="176" rx="22" ry="18" fill="var(--pigment-gardenia)"/>
+          <ellipse cx="294" cy="176" rx="22" ry="18" fill="var(--pigment-gardenia)"/>
+        </g>
+        <g class="wb-layer-red">
+          <path d="M70 76 Q106 54 142 76 L152 138 H60 Z" fill="var(--pigment-vermilion)"/>
+          <rect x="86" y="42" width="40" height="22" fill="var(--pigment-vermilion)"/>
+        </g>
+        <g class="wb-layer-indigo">
+          <path d="M198 118 H324 V142 H198 Z" fill="var(--pigment-verdigris)"/>
+          <rect x="118" y="114" width="38" height="22" fill="var(--pigment-indigo)"/>
+        </g>
+        <g class="wb-layer-key" fill="none" stroke="var(--pigment-charcoal)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Scholar Toad on platform -->
+          <rect x="44" y="138" width="124" height="58"/>
+          <path d="M56 196 V218 M156 196 V218"/>
+          <ellipse cx="106" cy="74" rx="26" ry="18"/>
+          <circle cx="94" cy="64" r="4"/>
+          <circle cx="118" cy="64" r="4"/>
+          <path d="M86 42 H126 V64 H86 Z"/>
+          <path d="M70 86 L60 138 M142 86 L152 138"/>
+          <path d="M142 104 L184 96"/>
+          <!-- Pupils -->
+          <ellipse cx="232" cy="172" rx="22" ry="18"/>
+          <circle cx="226" cy="158" r="3"/>
+          <circle cx="238" cy="158" r="3"/>
+          <rect x="210" y="184" width="44" height="18"/>
+          <ellipse cx="294" cy="172" rx="22" ry="18"/>
+          <circle cx="288" cy="158" r="3"/>
+          <circle cx="300" cy="158" r="3"/>
+          <rect x="272" y="184" width="44" height="18"/>
+          <path d="M32 222 H328" stroke-width="1.4"/>
+        </g>
+        ${seal}
+      </svg>`;
+    }
+
+    /* ========================================================================
+       APPLICATION STATE
+       ======================================================================== */
+    let appState = {
+      langMode: `dual`,
+      selectedPrintId: `DH-01`,
+      activeBlockLayer: `all`,
+      filterSearch: ``,
+      filterGenre: `all`,
+      filterPigment: `all`,
+      sortOrder: `featured`,
+      unitMode: `cm`,
+      climateZone: `temperate`,
+      shortlistIds: [],
+      collectorName: ``,
+      framingOption: `unframed`,
+      collectorNotes: ``
+    };
+
+    /* ========================================================================
+       HELPERS FOR BILINGUAL RENDERING
+       ======================================================================== */
+    function biBlock(enText, viText) {
+      return `<div class="bi"><span class="lang-en">${enText}</span><span class="lang-vi">${viText}</span></div>`;
+    }
+
+    function biInline(enText, viText) {
+      return `<span class="bi-inline"><span class="lang-en">${enText}</span><span class="lang-vi">${viText}</span></span>`;
+    }
+
+    function formatDim(wCm, hCm) {
+      if (appState.unitMode === `in`) {
+        const wIn = (wCm / 2.54).toFixed(1);
+        const hIn = (hCm / 2.54).toFixed(1);
+        return `${wIn} × ${hIn} in`;
+      }
+      return `${wCm} × ${hCm} cm`;
+    }
+
+    /* ========================================================================
+       PERSISTENCE VIA NOTEBOOK APP API SHIM
+       ======================================================================== */
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* Graceful fallback in local static environments */
+        }
+      }
+    }
+
+    /* ========================================================================
+       LANGUAGE VIEW SWITCHER (ENGLISH ONLY | VIETNAMESE ONLY | DUAL)
+       ======================================================================== */
+    function setLanguageMode(mode) {
+      appState.langMode = mode;
+      document.documentElement.setAttribute(`data-lang-mode`, mode);
+      document.documentElement.setAttribute(`lang`, mode === `vi` ? `vi` : `en`);
+
+      const modes = [`en`, `vi`, `dual`];
+      modes.forEach((m) => {
+        const btn = document.getElementById(`btn-lang-${m}`);
+        if (btn) btn.setAttribute(`aria-checked`, m === mode ? `true` : `false`);
+      });
+
+      populateDynamicSelectLabels();
+      renderWorkbench();
+      renderCatalogueGrid();
+      renderDossier();
+      persistState();
+    }
+
+    function populateDynamicSelectLabels() {
+      const m = appState.langMode;
+      const pick = (en, vi) => (m === `en` ? en : m === `vi` ? vi : `${en} / ${vi}`);
+
+      const searchInput = document.getElementById(`search-input`);
+      if (searchInput) {
+        searchInput.setAttribute(`placeholder`, pick(`e.g., Mouse, Carp, Pig…`, `VD: Chuột, Cá chép, Lợn…`));
+      }
+
+      const genreSelect = document.getElementById(`genre-select`);
+      if (genreSelect) {
+        const prev = appState.filterGenre;
+        genreSelect.innerHTML = `
+          <option value="all">${pick(`All Traditional Genres`, `Tất Cả Dòng Tranh`)}</option>
+          <option value="auspicious">${pick(`Auspicious Wishes`, `Tranh Chúc Tụng`)}</option>
+          <option value="satire">${pick(`Satire & Folk Wit`, `Tranh Châm Biếm`)}</option>
+          <option value="rural">${pick(`Rural Daily Life`, `Tranh Sinh Hoạt`)}</option>
+          <option value="fengshui">${pick(`Feng Shui & Scholarly`, `Tranh Thờ & Phong Thủy`)}</option>
+        `;
+        genreSelect.value = prev;
+      }
+
+      const pigmentSelect = document.getElementById(`pigment-select`);
+      if (pigmentSelect) {
+        const prev = appState.filterPigment;
+        pigmentSelect.innerHTML = `
+          <option value="all">${pick(`All Natural Pigments`, `Tất Cả Màu Tự Nhiên`)}</option>
+          <option value="vermilion">${pick(`Thiên Thai Vermilion (Sỏi Son)`, `Đỏ Sỏi Son`)}</option>
+          <option value="gardenia">${pick(`Pagoda Flower Yellow (Hoa Hòe)`, `Vàng Hoa Hòe`)}</option>
+          <option value="indigo">${pick(`Fermented Indigo (Lá Chàm)`, `Xanh Lá Chàm`)}</option>
+          <option value="diep">${pick(`Scallop Shell White (Điệp)`, `Trắng Điệp`)}</option>
+          <option value="charcoal">${pick(`Bamboo-Leaf Black (Than Tre)`, `Đen Than Lá Tre`)}</option>
+        `;
+        pigmentSelect.value = prev;
+      }
+
+      const sortSelect = document.getElementById(`sort-select`);
+      if (sortSelect) {
+        const prev = appState.sortOrder;
+        sortSelect.innerHTML = `
+          <option value="featured">${pick(`Curated Order`, `Thứ Tự Tuyển Chọn`)}</option>
+          <option value="price-asc">${pick(`Price: Low to High`, `Giá: Thấp Đến Cao`)}</option>
+          <option value="blocks-desc">${pick(`Most Carved Woodblocks`, `Nhiều Ván Khắc Nhất`)}</option>
+          <option value="size-desc">${pick(`Largest Sheet Format`, `Khổ Tranh Lớn Nhất`)}</option>
+        `;
+        sortSelect.value = prev;
+      }
+
+      const framingSelect = document.getElementById(`framing-option`);
+      if (framingSelect) {
+        const prev = appState.framingOption;
+        framingSelect.innerHTML = `
+          <option value="unframed">${pick(`Unframed on Dó Paper (Archival Flat Folio)`, `Tranh Rời Giấy Dó (Kẹp Phẳng Bảo Quản)`)}</option>
+          <option value="float">${pick(`Museum Kozo Float-Mount + UV Acrylic`, `Bồi Nổi Giấy Kozo + Kính Lọc UV 99%`)}</option>
+          <option value="pair">${pick(`Matched Traditional Lacquered Frame Pair`, `Khung Gỗ Sơn Mài Truyền Thống Theo Cặp`)}</option>
+        `;
+        framingSelect.value = prev;
+      }
+
+      const collectorName = document.getElementById(`collector-name`);
+      if (collectorName) {
+        collectorName.setAttribute(`placeholder`, pick(`Full name or museum / gallery`, `Họ tên hoặc bảo tàng / phòng tranh`));
+      }
+      const collectorNotes = document.getElementById(`collector-notes`);
+      if (collectorNotes) {
+        collectorNotes.setAttribute(`placeholder`, pick(`Shipping country, preferred workshop seal, or pairing request…`, `Quốc gia nhận tranh, xưởng nghệ nhân mong muốn hoặc yêu cầu ghép cặp…`));
+      }
+    }
+
+    /* ========================================================================
+       WORKBENCH RENDERING & WOODBLOCK LAYER SEPARATION
+       ======================================================================== */
+    function selectPrintForWorkbench(printId, shouldScroll) {
+      appState.selectedPrintId = printId;
+      appState.activeBlockLayer = `all`;
+      updateLayerButtonsUI();
+      renderWorkbench();
+      renderCatalogueGrid();
+      persistState();
+      if (shouldScroll) {
+        const wb = document.getElementById(`specimen-workbench`);
+        if (wb) wb.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function setActiveBlockLayer(layer) {
+      appState.activeBlockLayer = layer;
+      updateLayerButtonsUI();
+      applyBlockLayerVisibility();
+      persistState();
+    }
+
+    function updateLayerButtonsUI() {
+      const buttons = document.querySelectorAll(`#layer-controls .layer-btn`);
+      buttons.forEach((btn) => {
+        btn.setAttribute(`aria-pressed`, btn.dataset.layer === appState.activeBlockLayer ? `true` : `false`);
+      });
+    }
+
+    function applyBlockLayerVisibility() {
+      const mount = document.getElementById(`workbench-svg-mount`);
+      if (!mount) return;
+      const layer = appState.activeBlockLayer;
+      const layerClasses = [`key`, `red`, `yellow`, `indigo`];
+      layerClasses.forEach((l) => {
+        const nodes = mount.querySelectorAll(`.wb-layer-${l}`);
+        nodes.forEach((el) => {
+          if (layer === `all` || layer === l) {
+            el.classList.remove(`wb-dim`);
+          } else {
+            el.classList.add(`wb-dim`);
+          }
+        });
+      });
+    }
+
+    function renderWorkbench() {
+      const print = PRINTS_DATA.find((p) => p.id === appState.selectedPrintId) || PRINTS_DATA[0];
+      const svgMount = document.getElementById(`workbench-svg-mount`);
+      const metaMount = document.getElementById(`workbench-meta`);
+      if (!svgMount || !metaMount || !print) return;
+
+      svgMount.innerHTML = getPrintSvg(print.id, true);
+      applyBlockLayerVisibility();
+
+      const inList = appState.shortlistIds.includes(print.id);
+      const pigmentTags = print.pigments.map((pid) => {
+        const pObj = PIGMENTS_DATA.find((x) => x.id === pid);
+        if (!pObj) return ``;
+        return `<span class="tag" style="gap: 6px;"><span class="swatch-dot" style="background-color: var(${pObj.swatchVar});"></span>${biInline(pObj.nameEn.split(` (`)[0], pObj.nameVi.split(` (`)[0])}</span>`;
+      }).join(``);
+
+      metaMount.innerHTML = `
+        <div class="card-top-row">
+          <span class="tag tag-seal">${print.id}</span>
+          <span class="tag">${biInline(print.genreEn, print.genreVi)}</span>
+        </div>
+
+        <h3 class="card-title" style="font-size: var(--headline-size); margin: 0;">
+          ${biBlock(print.titleEn, print.titleVi)}
+        </h3>
+
+        <div>${biBlock(print.descEn, print.descVi)}</div>
+
+        <table class="spec-table">
+          <tbody>
+            <tr>
+              <th>${biInline(`Edition`, `Ấn Bản`)}</th>
+              <td>${biBlock(print.editionEn, print.editionVi)}</td>
+            </tr>
+            <tr>
+              <th>${biInline(`Carved Blocks`, `Số Ván Khắc`)}</th>
+              <td>${print.blocks} ${biInline(`hand-carved woodblocks (gỗ thị + gỗ mỡ)`, `bản khắc thủ công (gỗ thị + gỗ mỡ)`)}</td>
+            </tr>
+            <tr>
+              <th>${biInline(`Sheet Size`, `Kích Thước`)}</th>
+              <td>${formatDim(print.widthCm, print.heightCm)} · ${biInline(`Điệp-brushed Giấy Dó`, `Giấy Dó quét điệp`)}</td>
+            </tr>
+            <tr>
+              <th>${biInline(`Symbolism`, `Ý Nghĩa`)}</th>
+              <td>${biBlock(print.symbolismEn, print.symbolismVi)}</td>
+            </tr>
+            <tr>
+              <th>${biInline(`Master Studio`, `Xưởng Nghệ Nhân`)}</th>
+              <td>${biBlock(print.workshopEn, print.workshopVi)}</td>
+            </tr>
+            <tr>
+              <th>${biInline(`Collector Price`, `Giá Sưu Tập`)}</th>
+              <td class="price-figure">$${print.priceUsd} USD · ${print.priceVnd}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 6px;">${pigmentTags}</div>
+
+        <div>
+          <button type="button" class="btn ${inList ? `btn-in-list` : `btn-primary`}" onclick="toggleShortlist('${print.id}')">
+            ${inList
+              ? biInline(`Added to Dossier ✓`, `Đã Lưu Vào Hồ Sơ ✓`)
+              : biInline(`Add Print to Acquisition Dossier`, `Thêm Vào Hồ Sơ Đặt Tranh`)}
+          </button>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       CATALOGUE FILTERING & GRID RENDERING
+       ======================================================================== */
+    function applyFilters() {
+      const searchEl = document.getElementById(`search-input`);
+      const genreEl = document.getElementById(`genre-select`);
+      const pigmentEl = document.getElementById(`pigment-select`);
+      const sortEl = document.getElementById(`sort-select`);
+
+      appState.filterSearch = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      appState.filterGenre = genreEl ? genreEl.value : `all`;
+      appState.filterPigment = pigmentEl ? pigmentEl.value : `all`;
+      appState.sortOrder = sortEl ? sortEl.value : `featured`;
+
+      renderCatalogueGrid();
+      persistState();
+    }
+
+    function filterByPigment(pigmentId) {
+      appState.filterPigment = pigmentId;
+      const pigmentEl = document.getElementById(`pigment-select`);
+      if (pigmentEl) pigmentEl.value = pigmentId;
+      renderCatalogueGrid();
+      jumpToSection(`sec-catalogue`);
+      persistState();
+    }
+
+    function resetCatalogueFilters() {
+      appState.filterSearch = ``;
+      appState.filterGenre = `all`;
+      appState.filterPigment = `all`;
+      appState.sortOrder = `featured`;
+
+      const searchEl = document.getElementById(`search-input`);
+      const genreEl = document.getElementById(`genre-select`);
+      const pigmentEl = document.getElementById(`pigment-select`);
+      const sortEl = document.getElementById(`sort-select`);
+      if (searchEl) searchEl.value = ``;
+      if (genreEl) genreEl.value = `all`;
+      if (pigmentEl) pigmentEl.value = `all`;
+      if (sortEl) sortEl.value = `featured`;
+
+      renderCatalogueGrid();
+      persistState();
+    }
+
+    function renderCatalogueGrid() {
+      const grid = document.getElementById(`catalogue-grid`);
+      const banner = document.getElementById(`active-filter-banner`);
+      const bannerText = document.getElementById(`active-filter-text`);
+      if (!grid) return;
+
+      let filtered = PRINTS_DATA.filter((p) => {
+        const matchesGenre = appState.filterGenre === `all` || p.genre === appState.filterGenre;
+        const matchesPigment = appState.filterPigment === `all` || p.pigments.includes(appState.filterPigment);
+        const q = appState.filterSearch;
+        const matchesSearch = !q ||
+          p.titleEn.toLowerCase().includes(q) ||
+          p.titleVi.toLowerCase().includes(q) ||
+          p.descEn.toLowerCase().includes(q) ||
+          p.descVi.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q);
+        return matchesGenre && matchesPigment && matchesSearch;
+      });
+
+      if (appState.sortOrder === `price-asc`) {
+        filtered = filtered.slice().sort((a, b) => a.priceUsd - b.priceUsd);
+      } else if (appState.sortOrder === `blocks-desc`) {
+        filtered = filtered.slice().sort((a, b) => b.blocks - a.blocks || a.priceUsd - b.priceUsd);
+      } else if (appState.sortOrder === `size-desc`) {
+        filtered = filtered.slice().sort((a, b) => (b.widthCm * b.heightCm) - (a.widthCm * a.heightCm));
+      }
+
+      if (banner && bannerText) {
+        const hasFilter = appState.filterSearch || appState.filterGenre !== `all` || appState.filterPigment !== `all`;
+        banner.style.display = hasFilter ? `flex` : `none`;
+        bannerText.innerHTML = biInline(
+          `Showing ${filtered.length} of ${PRINTS_DATA.length} woodblock editions matching active criteria.`,
+          `Hiển thị ${filtered.length} / ${PRINTS_DATA.length} bức tranh theo bộ lọc hiện tại.`
+        );
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state">
+            ${biBlock(
+              `<strong>No matching woodblock prints found.</strong> Your current search or pigment filter returned zero results. Reset the catalogue filters to view all 8 Đông Hồ editions.`,
+              `<strong>Không tìm thấy bức tranh phù hợp.</strong> Từ khóa hoặc bộ lọc màu sắc hiện tại không có kết quả. Hãy đặt lại bộ lọc để xem toàn bộ 8 bức tranh Đông Hồ.`
+            )}
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary" onclick="resetCatalogueFilters()">
+                ${biInline(`Reset Filters`, `Đặt Lại Bộ Lọc`)}
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p) => {
+        const isSelected = p.id === appState.selectedPrintId;
+        const inList = appState.shortlistIds.includes(p.id);
+        const swatches = p.pigments.map((pid) => {
+          const pObj = PIGMENTS_DATA.find((x) => x.id === pid);
+          return pObj ? `<span class="swatch-dot" title="${pObj.nameEn}" style="background-color: var(${pObj.swatchVar});"></span>` : ``;
+        }).join(``);
+
+        return `
+          <article class="print-card ${isSelected ? `is-selected` : ``}">
+            <div class="card-top-row">
+              <span class="tag tag-seal">${p.id} · ${p.blocks} ${biInline(`Blocks`, `Ván`)}</span>
+              <span class="tag">${biInline(p.genreEn, p.genreVi)}</span>
+            </div>
+
+            <div class="card-art-frame" onclick="selectPrintForWorkbench('${p.id}', true)" role="button" tabindex="0" aria-label="${p.titleEn}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPrintForWorkbench('${p.id}', true);}">
+              ${getPrintSvg(p.id, false)}
+            </div>
+
+            <div>
+              <h3 class="card-title">${biBlock(p.titleEn, p.titleVi)}</h3>
+              <div class="card-desc">${biBlock(p.descEn, p.descVi)}</div>
+            </div>
+
+            <div style="display: grid; gap: var(--space-sm);">
+              <div class="card-meta-row">
+                <span class="price-figure">$${p.priceUsd} / ${p.priceVnd}</span>
+                <span class="swatch-strip" aria-label="Pigment Swatches">${swatches}</span>
+              </div>
+              <div style="font-family: var(--font-label); font-size: 0.72rem; color: var(--on-surface-variant);">
+                ${formatDim(p.widthCm, p.heightCm)} · ${biInline(`Điệp on Giấy Dó`, `Giấy Dó Quét Điệp`)}
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-secondary" onclick="selectPrintForWorkbench('${p.id}', true)">
+                  ${biInline(`Inspect Blocks`, `Soi Ván Khắc`)}
+                </button>
+                <button type="button" class="btn ${inList ? `btn-in-list` : `btn-primary`}" onclick="toggleShortlist('${p.id}')">
+                  ${inList ? biInline(`In Dossier ✓`, `Đã Chọn ✓`) : biInline(`+ Shortlist`, `+ Đặt Tranh`)}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ========================================================================
+       PIGMENT MATRIX RENDERING
+       ======================================================================== */
+    function renderPigments() {
+      const container = document.getElementById(`pigment-grid`);
+      if (!container) return;
+
+      container.innerHTML = PIGMENTS_DATA.map((pg) => {
+        const count = PRINTS_DATA.filter((p) => p.pigments.includes(pg.id)).length;
+        return `
+          <article class="pigment-card">
+            <div class="pigment-swatch-bar" style="background-color: var(${pg.swatchVar}); color: var(${pg.textVar});">
+              <span>${pg.id.toUpperCase()}</span>
+              <span>${count} ${biInline(`Prints`, `Tranh`)}</span>
+            </div>
+            <h3 class="card-title" style="margin: 0;">${biBlock(pg.nameEn, pg.nameVi)}</h3>
+            <div style="font-size: 0.88rem;">
+              <strong>${biInline(`Origin:`, `Nguồn gốc:`)}</strong>
+              ${biBlock(pg.sourceEn, pg.sourceVi)}
+            </div>
+            <div style="font-size: 0.88rem; color: var(--on-surface-variant);">
+              ${biBlock(pg.craftEn, pg.craftVi)}
+            </div>
+            <div style="font-family: var(--font-label); font-size: 0.72rem; color: var(--secondary); padding-top: var(--space-xs); border-top: var(--rule-linen);">
+              ${biInline(`Archival Rating: ${pg.lightfastEn}`, `Độ bền: ${pg.lightfastVi}`)}
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="filterByPigment('${pg.id}')">
+              ${biInline(`Filter Matching Prints`, `Lọc Tranh Dùng Màu Này`)}
+            </button>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    /* ========================================================================
+       SIZING TABLE & UNIT TOGGLE
+       ======================================================================== */
+    function toggleUnitMode() {
+      appState.unitMode = appState.unitMode === `cm` ? `in` : `cm`;
+      const btn = document.getElementById(`unit-toggle-btn`);
+      if (btn) {
+        btn.innerHTML = appState.unitMode === `cm`
+          ? biInline(`Switch to Inches`, `Đổi Sang Inch`)
+          : biInline(`Switch to Centimeters`, `Đổi Sang Centimet`);
+      }
+      renderSizingTable();
+      renderWorkbench();
+      renderCatalogueGrid();
+      persistState();
+    }
+
+    function renderSizingTable() {
+      const tbody = document.getElementById(`sizing-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = SIZING_DATA.map((row) => `
+        <tr>
+          <td>${biBlock(row.formatEn, row.formatVi)}</td>
+          <td><strong>${formatDim(row.wCm, row.hCm)}</strong></td>
+          <td>${appState.unitMode === `in` ? row.matIn : row.matCm}</td>
+        </tr>
+      `).join(``);
+    }
+
+    /* ========================================================================
+       CONSERVATION CLIMATE ADVISOR
+       ======================================================================== */
+    function setClimateZone(zone) {
+      appState.climateZone = zone;
+      const btns = document.querySelectorAll(`.climate-buttons .btn`);
+      btns.forEach((b) => {
+        const active = b.dataset.climate === zone;
+        b.classList.toggle(`btn-primary`, active);
+        b.classList.toggle(`btn-secondary`, !active);
+      });
+      renderClimateGuidance();
+      persistState();
+    }
+
+    function renderClimateGuidance() {
+      const box = document.getElementById(`climate-guidance-box`);
+      if (!box) return;
+      const messages = {
+        temperate: {
+          en: `<strong>Temperate / Heated Winter Protocol (45–52% RH):</strong> Winter central heating often drops indoor humidity below 30%, causing the sticky-rice điệp ground to curl or micro-craze. Display away from radiators and pair with a sealed archival frame containing conditioned silica buffer sheets.`,
+          vi: `<strong>Khí hậu Ôn Đới / Mùa Đông Lò Sưởi (Độ ẩm 45–52% RH):</strong> Máy sưởi mùa đông làm độ ẩm phòng giảm dưới 30%, dễ khiến lớp hồ nếp và bột điệp bị cong khô. Treo tranh xa lò sưởi và dùng khung kín kèm tấm cân bằng ẩm bảo tàng.`
+        },
+        coastal: {
+          en: `<strong>Humid Coastal Protocol (45–55% RH):</strong> Elevated sea humidity encourages foxing or starch softening on organic dó paper. Frame with UV-99 museum acrylic, breathable acid-free rag backing, and a 5 mm air spacer so moisture never condenses onto the pigment surface.`,
+          vi: `<strong>Khí hậu Ven Biển Ẩm Cao (Độ ẩm 45–55% RH):</strong> Độ ẩm cao dễ làm mềm hồ nếp hoặc ố mốc giấy dó hữu cơ. Cần đóng khung có khe thoáng 5 mm dưới kính lọc UV, tấm hậu bìa trung tính không axit.`
+        },
+        arid: {
+          en: `<strong>Dry Continental / Arid Protocol (40–50% RH):</strong> Extreme dryness embrittles bamboo-charcoal ink binders and curls unframed edges. Store unframed sheets flat inside acid-free archival folders inside a wooden drawer rather than hanging exposed.`,
+          vi: `<strong>Khí hậu Lục Địa Khô Hanh (Độ ẩm 40–50% RH):</strong> Không khí quá khô làm giòn nét mực than và cong mép giấy. Nên bảo quản tranh rời nằm phẳng trong bìa kẹp trung tính đặt trong ngăn tủ gỗ kín thay vì treo trần.`
+        }
+      };
+      const msg = messages[appState.climateZone] || messages.temperate;
+      box.innerHTML = biBlock(msg.en, msg.vi);
+    }
+
+    /* ========================================================================
+       COLLECTOR ACQUISITION SHORTLIST & EXPORT
+       ======================================================================== */
+    function toggleShortlist(printId) {
+      const idx = appState.shortlistIds.indexOf(printId);
+      if (idx === -1) {
+        appState.shortlistIds.push(printId);
+      } else {
+        appState.shortlistIds.splice(idx, 1);
+      }
+      renderWorkbench();
+      renderCatalogueGrid();
+      renderDossier();
+      persistState();
+    }
+
+    function saveUserNotes() {
+      const nameEl = document.getElementById(`collector-name`);
+      const frameEl = document.getElementById(`framing-option`);
+      const notesEl = document.getElementById(`collector-notes`);
+      if (nameEl) appState.collectorName = nameEl.value;
+      if (frameEl) appState.framingOption = frameEl.value;
+      if (notesEl) appState.collectorNotes = notesEl.value;
+      persistState();
+    }
+
+    function renderDossier() {
+      const badge = document.getElementById(`shortlist-count-badge`);
+      const container = document.getElementById(`shortlist-container`);
+      const totalEl = document.getElementById(`dossier-total-display`);
+      if (badge) badge.textContent = String(appState.shortlistIds.length);
+      if (!container || !totalEl) return;
+
+      const selected = PRINTS_DATA.filter((p) => appState.shortlistIds.includes(p.id));
+      const totalUsd = selected.reduce((sum, p) => sum + p.priceUsd, 0);
+      totalEl.textContent = selected.length > 0 ? `$${totalUsd} USD` : `$0 USD`;
+
+      if (selected.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            ${biBlock(
+              `<strong>Your collector shortlist is currently empty.</strong> Click "+ Shortlist" on any woodblock print above to prepare a bilingual workshop verification &amp; acquisition inquiry.`,
+              `<strong>Hồ sơ tuyển chọn hiện đang trống.</strong> Nhấn "+ Đặt Tranh" trên các bức tranh phía trên để lập danh sách gửi xưởng nghệ nhân Bắc Ninh.`
+            )}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = selected.map((p) => `
+        <div class="shortlist-row">
+          <div>
+            <strong>${p.id}</strong> — ${biInline(p.titleEn, p.titleVi)}
+            <div style="font-family: var(--font-label); font-size: 0.74rem; color: var(--on-surface-variant);">
+              ${formatDim(p.widthCm, p.heightCm)} · ${biInline(p.workshopEn, p.workshopVi)}
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span class="price-figure">$${p.priceUsd}</span>
+            <button type="button" class="btn btn-secondary" onclick="toggleShortlist('${p.id}')">
+              ${biInline(`Remove`, `Xóa`)}
+            </button>
+          </div>
+        </div>
+      `).join(``);
+    }
+
+    function buildDossierText() {
+      const selected = PRINTS_DATA.filter((p) => appState.shortlistIds.includes(p.id));
+      const totalUsd = selected.reduce((sum, p) => sum + p.priceUsd, 0);
+      const lines = [
+        `ĐÔNG HỒ WOODBLOCK PRINTS — COLLECTOR ACQUISITION DOSSIER`,
+        `HỒ SƠ ĐẶT TRANH & KIỂM ĐỊNH NGHỆ NHÂN ĐÔNG HỒ (BẮC NINH)`,
+        `===========================================================`,
+        `Collector / Nhà sưu tập: ${appState.collectorName || `(Not specified)`}`,
+        `Packaging / Quy cách: ${appState.framingOption}`,
+        `Climate Profile / Khí hậu: ${appState.climateZone}`,
+        `Notes / Ghi chú: ${appState.collectorNotes || `(None)`}`,
+        ``,
+        `SELECTED WOODBLOCK EDITIONS (${selected.length}):`
+      ];
+
+      if (selected.length === 0) {
+        lines.push(`- No prints shortlisted yet.`);
+      } else {
+        selected.forEach((p) => {
+          lines.push(`- [${p.id}] ${p.titleEn} / ${p.titleVi} | ${p.widthCm}x${p.heightCm} cm | ${p.blocks} blocks | $${p.priceUsd} USD (${p.priceVnd}) | ${p.workshopEn}`);
+        });
+        lines.push(``);
+        lines.push(`ESTIMATED TOTAL (UNFRAMED FOLIO): $${totalUsd} USD`);
+      }
+
+      lines.push(``);
+      lines.push(`WORKSHOP VERIFICATION CONTACTS (SONG HỒ, THUẬN THÀNH, BẮC NINH):`);
+      lines.push(`- Nguyễn Đăng Lineage Workshop: studio@nguyendang-dongho.vn | +84 (0) 222 377 1838`);
+      lines.push(`- Nguyễn Hữu Heritage Studio: workshop@nguyenhuu-dongho.vn | +84 (0) 222 377 1422`);
+      lines.push(`- Conservation Center: archive@dongho-conservation.vn | +84 (0) 222 377 2090`);
+      return lines.join(`\n`);
+    }
+
+    function showDossierStatus(enText, viText) {
+      const el = document.getElementById(`dossier-feedback`);
+      if (!el) return;
+      el.style.display = `block`;
+      el.innerHTML = biBlock(enText, viText);
+    }
+
+    function exportDossierTxt() {
+      const content = buildDossierText();
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `dong-ho-collector-dossier.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `dong-ho-collector-dossier.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      showDossierStatus(
+        `Collector inquiry dossier prepared for download (dong-ho-collector-dossier.txt).`,
+        `Đã xuất tệp hồ sơ đặt tranh song ngữ (dong-ho-collector-dossier.txt).`
+      );
+    }
+
+    async function copyDossierSummary() {
+      const text = buildDossierText();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          showDossierStatus(
+            `Bilingual inquiry summary copied to clipboard.`,
+            `Đã sao chép nội dung hồ sơ song ngữ vào bộ nhớ tạm.`
+          );
+          return;
+        }
+      } catch (err) {
+        /* Fallback shown below */
+      }
+      showDossierStatus(
+        `Clipboard access unavailable in sandbox; use "Download Inquiry Dossier (.txt)" to save your list.`,
+        `Trình duyệt hạn chế sao chép trực tiếp; vui lòng chọn "Tải Hồ Sơ Đặt Tranh (.txt)" để lưu danh sách.`
+      );
+    }
+
+    function clearShortlistTwoStep(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.innerHTML = biInline(`Click Again to Clear`, `Nhấn Lần Nữa Để Xóa`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = biInline(`Clear Shortlist`, `Xóa Danh Sách`);
+      appState.shortlistIds = [];
+      renderWorkbench();
+      renderCatalogueGrid();
+      renderDossier();
+      persistState();
+      showDossierStatus(
+        `Shortlist cleared.`,
+        `Đã xóa toàn bộ danh sách tranh đã chọn.`
+      );
+    }
+
+    function jumpToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    /* ========================================================================
+       INITIALIZATION
+       ======================================================================== */
+    async function initCatalogue() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        } catch (err) {
+          /* Start with defaults */
+        }
+      }
+
+      document.documentElement.setAttribute(`data-lang-mode`, appState.langMode);
+      document.documentElement.setAttribute(`lang`, appState.langMode === `vi` ? `vi` : `en`);
+      [`en`, `vi`, `dual`].forEach((m) => {
+        const btn = document.getElementById(`btn-lang-${m}`);
+        if (btn) btn.setAttribute(`aria-checked`, m === appState.langMode ? `true` : `false`);
+      });
+
+      populateDynamicSelectLabels();
+
+      const searchEl = document.getElementById(`search-input`);
+      const nameEl = document.getElementById(`collector-name`);
+      const frameEl = document.getElementById(`framing-option`);
+      const notesEl = document.getElementById(`collector-notes`);
+      if (searchEl) searchEl.value = appState.filterSearch || ``;
+      if (nameEl) nameEl.value = appState.collectorName || ``;
+      if (frameEl) frameEl.value = appState.framingOption || `unframed`;
+      if (notesEl) notesEl.value = appState.collectorNotes || ``;
+
+      const unitBtn = document.getElementById(`unit-toggle-btn`);
+      if (unitBtn) {
+        unitBtn.innerHTML = appState.unitMode === `cm`
+          ? biInline(`Switch to Inches`, `Đổi Sang Inch`)
+          : biInline(`Switch to Centimeters`, `Đổi Sang Centimet`);
+      }
+
+      renderPigments();
+      renderSizingTable();
+      setClimateZone(appState.climateZone || `temperate`);
+      updateLayerButtonsUI();
+      renderWorkbench();
+      renderCatalogueGrid();
+      renderDossier();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initCatalogue);
+  </script>
+</body>
+</html>
